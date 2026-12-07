@@ -33,11 +33,30 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appeara
    ===================================================================== */
 .hero-track{height:225svh}
 .hero{position:sticky;top:0;background:#fafafa;width:100%;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:1.25rem;overflow:hidden}
-.hero__top{visibility:hidden;display:flex;justify-content:space-between;width:100%;position:relative;z-index:20}
-.hero__title{max-width:34rem}
-.hero__title h1 .line{display:block;white-space:nowrap;overflow:clip;padding-bottom:.15em;margin-bottom:-.15em}
+.hero__top{visibility:hidden;width:100%;position:relative;z-index:20}
 .ch{display:inline-block;will-change:transform}
-.hero__cta{opacity:0;align-self:flex-start;display:flex;gap:.625rem}
+.hero__cta{opacity:0;display:flex;flex-direction:column;width:100%}
+/* top bar */
+.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding-bottom:.9rem;border-bottom:1px solid rgba(0,0,0,.1)}
+.brand{display:flex;align-items:center;gap:.7rem;justify-self:start}
+.brand__mark{width:2.6rem;aspect-ratio:1;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:.95rem;letter-spacing:-.04em}
+.brand__txt{display:flex;flex-direction:column;line-height:1.15}
+.brand__txt b{font-size:.95rem;letter-spacing:-.02em}
+.brand__txt small{font-size:.72rem;font-weight:500;opacity:.55}
+.status{display:flex;align-items:center;gap:.55rem;font-size:.8rem;font-weight:500;padding:.45rem .9rem;border-radius:2rem;background:rgba(0,0,0,.04)}
+.status i{width:.5rem;height:.5rem;border-radius:50%;background:#1fb35b;animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,179,91,.55)}70%,100%{box-shadow:0 0 0 .55rem rgba(31,179,91,0)}}
+.nav{display:flex;align-items:center;gap:.2rem;justify-self:end}
+.nav__a,.nav__cta{font-size:.8rem;font-weight:600;text-transform:uppercase;padding:.6rem .95rem;border-radius:2rem;white-space:nowrap;transition:background .3s,color .3s}
+@media(hover:hover){.nav__a:hover{background:rgba(0,0,0,.06)}.nav__cta:hover{background:#333}}
+.nav__cta{background:#111;color:#fff;margin-left:.5rem;padding:.6rem 1.15rem}
+/* intro, opposite the card */
+.hero__intro{align-self:flex-end;width:min(31rem,42vw);margin-top:3.2rem}
+.hero__intro .eyebrow{padding-top:0;opacity:.6}
+.intro__txt{font-size:1.75rem;font-weight:500;letter-spacing:-.035em;line-height:1.14;margin-top:.9rem}
+.intro__stats{display:flex;gap:2.2rem;margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid rgba(0,0,0,.12)}
+.intro__stats b{display:block;font-family:var(--display);font-weight:400;font-size:2.5rem;letter-spacing:-.05em;line-height:1}
+.intro__stats span{display:block;font-size:.75rem;font-weight:500;opacity:.6;margin-top:.35rem;max-width:8rem;line-height:1.25}
 .hero__bottom{display:flex;justify-content:center;align-items:center;margin-bottom:-.2em;position:relative;z-index:11;font-size:13.5em;line-height:1}
 .hero__company{letter-spacing:-.03em;white-space:nowrap;transform:translateY(100%)}
 
@@ -51,23 +70,16 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appeara
 .roll-ch::after{content:attr(data-char);position:absolute;top:100%;left:0}
 @media(hover:hover){:is(a,button):hover .roll-ch{transform:translateY(-100%)}}
 
-.banner{color:var(--white);background:var(--black);border-radius:.3125rem;display:flex;flex-direction:column;justify-content:space-between;gap:2.8125rem;padding:.625rem}
-.banner .top{display:flex;justify-content:flex-end;align-items:stretch;gap:.25rem;white-space:nowrap}
-.banner .text-p{width:25rem}
-
-.logo{display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;background:var(--grey);border-radius:.3125rem;width:100%;max-width:5rem;padding:.625rem;gap:.5rem}
-.logo__img{width:3.5rem;aspect-ratio:1;border-radius:50%;background:var(--black);color:var(--white);display:grid;place-items:center;font-size:1.25em;letter-spacing:-.04em}
-
 @media(max-width:767px){
   .hero{padding:1rem}
-  .hero__top{flex-direction:column}
-  .hero__title{max-width:none;display:flex;flex-direction:column;gap:1.5rem}
-  .hero__cta{z-index:30;position:relative;flex-direction:row-reverse;order:-1;justify-content:space-between;align-self:stretch;align-items:center;padding-bottom:1rem}
-  .banner{gap:0;padding:.3rem}
-  .banner .text-p{display:none}
-  .logo{max-width:none;width:auto;padding:0;background:0 0;border-radius:0}
-  .logo__img{width:2.2rem;font-size:.8em}
-  .logo__text{display:none}
+  .topbar{grid-template-columns:1fr auto;padding-bottom:.7rem}
+  .status,.nav__a,.brand__txt small{display:none}
+  .brand__mark{width:2.2rem;font-size:.8rem}.brand__txt b{font-size:.85rem}
+  .nav__cta{font-size:.7rem;padding:.5rem .9rem;margin:0}
+  .hero__intro{align-self:stretch;width:auto;margin-top:1.2rem}
+  .hero__intro .eyebrow{display:none}
+  .intro__txt{font-size:.95rem;line-height:1.3;margin:0}
+  .intro__stats{display:none}
   .hero__bottom{font-size:5.625em}
 }
 
@@ -114,13 +126,18 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appeara
 @media(max-width:767px){.cd{--d:34;--g:.62}}
 .cd-pin{position:sticky;top:0;height:100svh;overflow:hidden;cursor:grab;touch-action:pan-y;outline:none;user-select:none;-webkit-user-select:none}
 .cd-pin.dragging{cursor:grabbing}
-.grain{position:absolute;inset:-1em;z-index:60;pointer-events:none;opacity:var(--grain-o);mix-blend-mode:var(--grain);
- background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
- background-size:7.8em;animation:grain .6s steps(1) infinite}
+.grain{display:none}
+/* film grain is baked into the section background (painted once) instead of an animated, blended overlay:
+   the overlay re-blended over every moving disc each frame and halved the frame rate */
+/* grain sits on its own layer: rasterised once, never repainted when the text or discs change */
+.cd-pin::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:var(--noise);background-size:7.8em;will-change:transform}
+.cd{--noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .15 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.cd[data-set=education]{--noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-.5em,.3em)}40%{transform:translate(.4em,-.2em)}60%{transform:translate(-.3em,-.4em)}80%{transform:translate(.2em,.5em)}}
 .cd .wrap{position:relative;z-index:3;height:100%;padding:.5em;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;pointer-events:none}
 .cd .info{width:100%;max-width:20.83%}
 @media(max-width:991px){.cd .info{max-width:50%}}
+@media(min-width:768px) and (max-width:1100px){.status{display:none}.topbar{grid-template-columns:1fr auto}}
 @media(max-width:479px){.cd .info{max-width:100%}}
 .mask{overflow:hidden;display:block;position:relative}
 .cd-title{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:-.04em;line-height:1.1;font-size:2.5em;margin-bottom:.2em}
@@ -151,21 +168,31 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appeara
 .hint{position:absolute;right:.8em;bottom:.8em;z-index:4;font-size:.625em;letter-spacing:.2em;text-transform:uppercase;font-weight:400;opacity:.55;pointer-events:none}
 @media(max-width:991px){.hint{display:none}}
 
-.stage{position:absolute;inset:0;z-index:2;perspective:calc(140*var(--u));perspective-origin:50% 45%}
+/* no CSS perspective: it pushes every disc off the browser's fast 2D compositing path (measured ~30 vs ~40+ fps) */
+.stage{position:absolute;inset:0;z-index:2}
 .slot{position:absolute;left:50%;top:50%;font-size:calc(var(--u)*var(--d)/60);width:60em;height:60em;margin:-30em 0 0 -30em;
  --x:0;--y:0;--s:1;
- transform:translate3d(calc(var(--x)*var(--u)*var(--g)),calc(var(--y)*var(--u)*var(--g)),0) scale(var(--s)) rotateZ(-35deg) rotateX(52deg);
- transform-style:preserve-3d;will-change:transform}
+ transform:rotateZ(-35deg) rotateX(52deg)} /* the full transform is written per frame by place() */
+/* while discs move they keep one cached raster (cheap, a touch soft); ~0.3s after they stop, will-change is
+   dropped so the browser re-renders each disc once at its real size (sharp) */
+.cd-pin:not(.rest) .slot{will-change:transform}
 .slot.hide{visibility:hidden}
-.tilt{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-.scrib{position:absolute;left:-10%;top:-10%;width:120%;height:120%;overflow:visible;pointer-events:none;transform:translateZ(.4em)}
+.tilt{position:absolute;inset:0}
+.scrib{position:absolute;left:-10%;top:-10%;width:120%;height:120%;overflow:visible;pointer-events:none;animation:scrib 14s linear infinite paused}
+.slot.hov .scrib{animation-play-state:running}
+@keyframes scrib{to{transform:rotate(360deg)}}
 .scrib path{fill:none;stroke:var(--ink);stroke-width:.55;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .45s cubic-bezier(.55,0,.45,1)}
 .slot.hov .scrib path{stroke-dashoffset:0;transition-duration:1.1s;transition-timing-function:cubic-bezier(.65,0,.35,1)}
-.flipper{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s var(--snap)}
+.flipper{position:absolute;inset:0}
 .cd-pin.hovering{cursor:pointer}
-.slot.flip .flipper{transform:rotateY(180deg)}
+
 .hit{position:absolute;inset:0;border-radius:50%}
-.face{pointer-events:none;position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+/* .fl is the only GPU layer per face; the mask/clip/blend live on .face inside it so they are painted once,
+   not re-composited as extra render passes every frame */
+.fl{position:absolute;inset:0;pointer-events:none}
+.fl-b{transform:scaleX(-1);display:none}
+.slot.bk .fl-b{display:block}.slot.bk .fl:not(.fl-b){display:none}
+.face{pointer-events:none;position:absolute;inset:0;border-radius:50%;overflow:hidden;
  -webkit-mask:radial-gradient(circle,transparent 0 10.4%,#000 10.8%);mask:radial-gradient(circle,transparent 0 10.4%,#000 10.8%);
  box-shadow:inset 0 0 0 .35em rgba(235,238,244,.9),inset 0 0 0 .6em rgba(150,156,168,.5)}
 .front{background:
@@ -185,8 +212,14 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appeara
 .face .cred{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);width:54%;text-align:center;
   font:500 1.25em/1.6 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--ink-c);opacity:.7}
 .has-cover .ttl{display:none}
+.cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;opacity:0;transition:opacity .5s}
+.cv.on{opacity:1}
+/* a video is its own GPU layer, so a mask over it costs a render pass each frame: the video disc drops the mask
+   and its centre hole is painted in the section colour instead */
+.face.has-video{-webkit-mask:none;mask:none}
+.hubring{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--bg) 0 10.4%,rgba(214,218,228,.92) 10.8% 18.5%,rgba(255,255,255,.55) 18.8% 19.4%,transparent 19.6%)}
 .has-cover .cred{color:#fff;opacity:.9;text-shadow:0 .1em .4em rgba(0,0,0,.6)}
-.back{transform:rotateY(180deg);background:
+.back{background:
   radial-gradient(circle,transparent 0 10.4%,rgba(214,218,228,.92) 10.8% 18.5%,transparent 19%),
   repeating-radial-gradient(circle,rgba(255,255,255,.07) 0 .25em,rgba(0,0,0,.05) .3em .5em),
   conic-gradient(from 0deg,#d9dde4,#aeb4c0,#eef0f4,#9aa1ae,#e3e6ec,#b5bbc7,#d9dde4)}
@@ -260,7 +293,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appeara
   .ab-org{font-size:1.7rem}.ab-k{min-width:6.5rem}
   .ct-big{font-size:3.6rem}.ct-mail{font-size:1.2rem}.contact{padding-bottom:1rem}.ct-foot{margin-top:4rem}
 }
-.slot::after{content:"";position:absolute;inset:6%;border-radius:50%;z-index:-1;box-shadow:0 4em 8em var(--shade);transform:translateZ(-1em)}
+.slot::after{content:"";position:absolute;inset:6%;border-radius:50%;z-index:-1;box-shadow:0 4em 8em var(--shade)}
 
 </style>
 </head>
@@ -274,6 +307,10 @@ const CONFIG={
   name:'Moutmayen Nafis',      // big wordmark at the bottom of the hero
   initials:'MN',
   intro:'Full-stack developer and Computer Science student at BRAC University. I build end-to-end systems across mobile, web, machine learning and embedded hardware.',
+  role:'Full-stack developer · Dhaka',
+  status:'Open to software engineering roles',
+  // three numbers under the intro at the top: [number, label]
+  stats:[['1,000+','students use BRACU 360'],['10','projects shipped'],['2','ventures co-founded']],
   email:'nafis40m0@gmail.com',
   github:'https://github.com/Xmortian',
   linkedin:'https://www.linkedin.com/in/moutmayen-nafis-453b71187',
@@ -325,47 +362,51 @@ const CONFIG={
   // Projects, one per CD. cover = square image on the disc.
   // links: [label, url]; a url of '#' is hidden. notes = the two short lines under the disc.
   projects:[
-    {t:'Toppers Trust',kind:'Co-founder · Web platform',stack:['PostgreSQL','Express','React','Node.js'],cover:'images/projects/toppers-trust.jpg',
-     desc:'A tutor-finder platform connecting 50+ students with qualified tutors. I co-founded it and lead the system architecture and development on a PERN stack.',
-     links:[['Live site','https://toppers-trust-advanced-tutor-finder.vercel.app/'],['GitHub','https://github.com/Xmortian/ToppersTrust---Advanced-Tutor-Finder']],
-     notes:[['My role','Co-founder and developer'],['What it does','Connects students with tutors']],p:['#ffb347','#7a3e00','#ffd08a','#1a1a1a']},
     {t:'BRACU 360',kind:'Android app',stack:['React Native','Expo','Google ML Kit','Python','Supabase'],cover:'images/projects/bracu360.jpg',
      desc:'A privacy-first, offline-friendly app on the Play Store, used by 1,000+ BRAC University students to manage schedules, courses, notes and deadlines, find friends and calculate CGPA.',
      links:[['Google Play','https://play.google.com/store/apps/details?id=com.bracu360.mobileapp',1],['GitHub','#']],
      notes:[['Used by','1,000+ BRAC University students'],['Features','Routine, friends, CGPA and notes']],p:['#5ea2ff','#1d3f8f','#7fb3ff','#eaf2ff']},
-    {t:'Skyeknet',kind:'Chess engine',stack:['C#','.NET','HTML'],cover:'images/projects/skyeknet.jpg',
+    {t:'Skyeknet',kind:'Chess engine',stack:['C#','.NET','HTML'],cover:'images/projects/skyeknet.jpg',cred:'',
      desc:'A fully functional chess engine with offline and online play, integrated with Lichess.',
      links:[['itch.io','https://xmortian.itch.io/chessbot-skyeknet'],['Lichess','https://lichess.org/@/SkyeKnet']],
      notes:[['What it is','A fully working chess engine'],['Plays on','Lichess, online and offline']],p:['#8f7bff','#1c1640','#c8b6ff','#f0ecff']},
-    {t:'ChessBoard',kind:'Hardware build',stack:['Hardware'],cover:'images/projects/chessboard.jpg',
-     desc:'Add a short description of this project in CONFIG.',
-     links:[['GitHub','#']],
-     notes:[['Project','Physical chessboard build'],['Details','Add a description in CONFIG']],p:['#e8553a','#5a1508','#ff9a80','#fff']},
-    {t:'Reslv',kind:'Support + sprint platform',stack:['React','Node.js','Express','MongoDB','Gemini API','Stripe'],cover:'images/projects/reslv.jpg',
-     desc:'One system for customer tickets and engineering sprints. Tickets escalate through a delegation chain and promote into sprint tasks, with a Gemini chatbot, Stripe billing and Google Calendar capacity planning.',
-     links:[['Live site','https://reslv.vercel.app/'],['GitHub','https://github.com/shimul47/Reslv---Sprint-Planner']],
-     notes:[['What it does','Support tickets meet engineering sprints'],['Includes','Gemini chatbot and Stripe billing']],p:['#3fd9b4','#0b4d43','#7cf0d4','#eafff9']},
-    {t:'EVE',kind:'AI desk assistant',stack:['Gemini AI','Embedded systems','Python'],cover:'images/projects/eve.jpg',
+    {t:'EVE',kind:'AI desk assistant',stack:['Gemini AI','Embedded systems','Python'],cover:'images/projects/eve.jpg',cred:'',
      desc:'A WALL-E-inspired desk assistant powered by Gemini AI. It answers queries, executes voice commands, streams audio, plays radio and news, sings, dances and runs games.',
      links:[['GitHub','#']],
      notes:[['Inspired by','WALL-E, powered by Gemini'],['What it does','Voice commands and live answers']],p:['#ff7ab6','#5a0f36','#ffb3d6','#fff']},
-    {t:'Multimodal Emotion Detection',kind:'Machine learning',stack:['Python','PyTorch','OpenCV','faster-whisper','Transformers'],cover:'images/projects/emotion-engine.jpg',
+    {t:'Toppers Trust',kind:'Co-founder · Web platform',stack:['PostgreSQL','Express','React','Node.js'],cover:'images/projects/toppers-trust.jpg',cred:'',
+     desc:'A tutor-finder platform connecting 50+ students with qualified tutors. I co-founded it and lead the system architecture and development on a PERN stack.',
+     links:[['Live site','https://toppers-trust-advanced-tutor-finder.vercel.app/'],['GitHub','https://github.com/Xmortian/ToppersTrust---Advanced-Tutor-Finder']],
+     notes:[['My role','Co-founder and developer'],['What it does','Connects students with tutors']],p:['#ffb347','#7a3e00','#ffd08a','#1a1a1a']},
+    {t:'Reslv',kind:'Support + sprint platform',stack:['React','Node.js','Express','MongoDB','Gemini API','Stripe'],cover:'images/projects/reslv.jpg',cred:'',
+     desc:'One system for customer tickets and engineering sprints. Tickets escalate through a delegation chain and promote into sprint tasks, with a Gemini chatbot, Stripe billing and Google Calendar capacity planning.',
+     links:[['Live site','https://reslv.vercel.app/'],['GitHub','https://github.com/shimul47/Reslv---Sprint-Planner']],
+     notes:[['What it does','Support tickets meet engineering sprints'],['Includes','Gemini chatbot and Stripe billing']],p:['#3fd9b4','#0b4d43','#7cf0d4','#eafff9']},
+    {t:'Little Nightmares II in OpenGL',kind:'3D game · Computer graphics',stack:['Python','PyOpenGL','GLUT'],cover:'images/projects/little-nightmares.jpg',cred:'',
+     desc:'A 3D survival-horror game inspired by Little Nightmares II, built from scratch in Python with PyOpenGL. Explore a furnished house by flashlight, hide in safe zones and fend off mannequins that close in, across three levels, with a cinematic camera intro and first- and third-person views.',
+     links:[['GitHub','https://github.com/Xmortian/Little-Nightmares-2-in-OpenGL']],
+     notes:[['Built with','Python, PyOpenGL and GLUT'],['Gameplay','Flashlight, mannequins, three levels']],p:['#9fb4c7','#0b0f14','#cfe0ee','#fff']},
+    {t:'Multimodal Emotion Detection',kind:'Machine learning',stack:['Python','PyTorch','OpenCV','faster-whisper','Transformers'],cover:'images/projects/emotion-engine.jpg',cred:'',
      desc:'A real-time fused multimodal system combining facial expression and speech emotion recognition, flagging sarcasm or masked emotion live when the two disagree. ResNet-18 vision model at 79.33% validation accuracy, Whisper speech-to-text and a cosine-discrepancy fusion engine.',
      links:[['GitHub','#']],
      notes:[['What it does','Flags sarcasm and masked emotion'],['Vision model','79.33% validation accuracy']],p:['#ff6b5e','#4d0f0a','#ffa59c','#fff']},
-    {t:'Undergraduate Thesis',kind:'Research',stack:['PyTorch','OpenCV','ResNet-152','ConvNeXt','WEAT'],cover:'images/projects/thesis.jpg',
-     desc:'A Novel Procedure for Bias–Variance Quantification in Multimodal Learning Systems. Overcame the multimodal accuracy–bias trade-off in skin lesion classification: boosted macro F1 while cutting demographic bias by 22.6% (WEAT). Defended; manuscript in preparation for publication.',
+    {t:'Undergraduate Thesis',kind:'Research',stack:['PyTorch','OpenCV','ResNet-152','ConvNeXt','WEAT'],cover:'images/projects/thesis.jpg',cred:'',
+     desc:'A Novel Procedure for Bias–Variance Quantification in Multimodal Learning Systems. Contradicted the multimodal paradox in skin lesion classification: boosted macro F1 while cutting demographic bias by 22.6% (WEAT). Defended; manuscript in preparation for publication.',
      links:[['Paper','#']],
      notes:[['Result','22.6% less demographic bias'],['Status','Defended, manuscript in preparation']],p:['#5fd16f','#0f3d18','#9bff8a','#fff']},
-    {t:'Creative Studio',kind:'Video & graphics',stack:['Blender','After Effects','Premiere Pro','Photoshop','Audacity'],cover:'images/projects/creative-studio.jpg',
+    {t:'Creative Studio',kind:'Video & graphics',stack:['Blender','After Effects','Premiere Pro','Photoshop','Audacity'],cover:'images/projects/creative-studio.jpg',video:'images/projects/creative-studio.mp4',cred:'',
      desc:'Beyond code: 6+ years of editing in Premiere Pro, VFX and animation in Blender, motion graphics in After Effects, design in Photoshop and Figma, and sound work in Audacity.',
      links:[['Showreel','#']],
      notes:[['Beyond code','VFX, animation and motion graphics'],['Tools','Blender, After Effects, Premiere']],p:['#f2d23c','#5c4a00','#f7e463','#1a1a1a']},
+    {t:'?',kind:'Coming soon',stack:['Hardware build','Work in progress'],cover:'images/projects/chessboard.jpg',cred:'',
+     desc:'A new hardware project is in the works. Coming soon.',
+     links:[],
+     notes:[['Status','Work in progress'],['Arriving','Coming soon']],p:['#e8553a','#5a1508','#ff9a80','#fff']},
   ],
   // Education, one per CD (same fields as projects; 'stack' = the detail lines)
   education:[
     {t:'BRAC University',kind:'B.Sc. in Computer Science',stack:['Expected January 2027','Dhaka, Bangladesh'],cover:'images/education/brac.jpg',cred:'',
-     desc:'Bachelor of Science in Computer Science. Alongside coursework I built BRACU 360, used by 1,000+ students here, defended my undergraduate thesis on bias–variance in multimodal learning, and served as Peer Support Ambassador and Chess Club General Coordinator.',
+     desc:'Bachelor of Science in Computer Science. Defended my undergraduate thesis on bias–variance in multimodal learning, and served as Peer Support Ambassador and Chess Club General Coordinator.',
      links:[['Website','https://www.bracu.ac.bd']],
      notes:[['Degree','B.Sc. in Computer Science'],['Graduating','January 2027']],p:['#4fc3f7','#0b3c5d','#9be3ff','#fff']},
     {t:'Dhaka College',kind:'Higher Secondary (HSC)',stack:['Dhaka, Bangladesh'],cover:'images/education/dhaka-college.jpg',cred:'',
@@ -411,24 +452,23 @@ const ICONS={"android": ["3DDC84", "M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.
   </div>
 </div>
   <div class="hero__top" id="hero-top">
-    <div class="hero__title">
-      <h1 class="sr" data-c="name"></h1>
-      <p class="text-p vis-mobile-only" data-c="intro"></p>
-    </div>
+    <h1 class="sr" data-c="name"></h1>
     <div class="hero__cta" id="cta">
-      <div class="banner-wrapp">
-        <div class="banner" id="banner">
-          <div class="top">
-            <a data-variant="glass" href="#work" class="button text-s roll">Projects</a>
-            <a data-variant="white" data-href="email" class="button text-s roll">Contact me</a>
-          </div>
-          <p class="text-p" data-c="intro"></p>
+      <nav class="topbar" aria-label="Main">
+        <a class="brand" href="#top"><span class="brand__mark" data-c="initials"></span><span class="brand__txt"><b data-c="name"></b><small data-c="role"></small></span></a>
+        <span class="status"><i></i><span data-c="status"></span></span>
+        <div class="nav">
+          <a href="#work" class="nav__a roll">Projects</a>
+          <a href="#education" class="nav__a roll">Education</a>
+          <a href="#about" class="nav__a roll">About</a>
+          <a href="#contact" class="nav__cta roll">Contact me</a>
         </div>
+      </nav>
+      <div class="hero__intro">
+        <p class="eyebrow" data-c="role"></p>
+        <p class="intro__txt" data-c="intro"></p>
+        <div class="intro__stats" id="stats"></div>
       </div>
-      <a class="logo" href="#top">
-        <div class="logo__img" data-c="initials"></div>
-        <div class="text-s logo__text" data-c="name"></div>
-      </a>
     </div>
   </div>
   <div class="hero__bottom"><div class="hero__company" id="company" data-c="name"></div></div>
@@ -465,7 +505,7 @@ const ICONS={"android": ["3DDC84", "M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.
 
 <footer class="contact" id="contact">
   <p class="eyebrow">Contact</p>
-  <p class="ct-big">Let’s build<br>something.</p>
+  <p class="ct-big">Seize<br>the future.</p>
   <a class="ct-mail" data-href="email" data-c="email"></a>
   <div class="ct-links">
     <a data-href="github" target="_blank" rel="noopener">GitHub ↗</a>
@@ -492,6 +532,21 @@ $$('[data-href]').forEach(a=>{const h=HREF[a.dataset.href];if(!h||h==='#'){if(a.
 {const one=k=>{const I=ICONS[k];if(I)return`<svg viewBox="0 0 24 24" aria-hidden="true" style="--c:#${I[0]}"><path d="${I[1]}"/></svg>`;
    const [t,fg,bg]=k.split(':');return`<i class="cb-tile" aria-hidden="true" style="color:${fg};background:${bg}">${esc(t)}</i>`};
  $('#cb-grid').innerHTML=(CONFIG.cardBack||[]).slice(0,2).map(one).join('')}
+$('#stats').innerHTML=(CONFIG.stats||[]).map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
+/* count-up: each stat rolls from 0 to its value (keeps any prefix/suffix such as "+" and thousands commas)
+   once the intro text is actually visible; widths are locked first so the row doesn't wobble */
+(function(){
+  const els=$$('#stats b').map(b=>{const m=b.textContent.match(/^(\D*)([\d,.]+)(.*)$/);return m&&{b,pre:m[1],n:+m[2].replace(/,/g,''),post:m[3],comma:m[2].includes(','),final:b.textContent}}).filter(Boolean);
+  if(!els.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const fmt=(e,v)=>e.pre+(e.comma?Math.round(v).toLocaleString('en-US'):Math.round(v))+e.post;
+  els.forEach(e=>{e.b.style.minWidth=e.b.getBoundingClientRect().width+'px';e.b.textContent=fmt(e,0)});
+  const cta=$('#cta');let t0=0;
+  (function wait(now){
+    if(!t0){if(+getComputedStyle(cta).opacity<.6||!$('#stats').getClientRects().length)return requestAnimationFrame(wait);t0=now}
+    let done=true;
+    els.forEach((e,i)=>{const p=clamp((now-t0-i*160)/1700,0,1),k=1-Math.pow(1-p,4);e.b.textContent=p>=1?e.final:fmt(e,e.n*k);if(p<1)done=false});
+    if(!done)requestAnimationFrame(wait)})(performance.now());
+})();
 $('#ab-text').innerHTML=CONFIG.about.map(p=>`<p>${esc(p)}</p>`).join('');
 $('#n-exp').textContent=String(CONFIG.experience.length).padStart(2,'0');
 $('#ab-exp').innerHTML=CONFIG.experience.map(([r,o,y,d])=>`<div class="ab-row ab-xp"><p class="ab-org">${esc(o)}<span>${esc(r)}</span></p><p class="ab-d">${esc(d)}</p><p class="ab-y">${esc(y)}</p></div>`).join('');
@@ -512,7 +567,8 @@ $$('.roll').forEach(el=>{
   el.innerHTML='<span aria-hidden="true">'+label.split(' ').map(w=>`<span class="roll-mask"><span>${w.split('').map(c=>`<span class="roll-ch" data-char="${c}" style="--i:${i++}">${c}</span>`).join('')}</span></span>`).join(' ')+'</span>';
 });
 
-$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$(a.getAttribute('href'));t&&scrollTo({top:t.getBoundingClientRect().top+scrollY,behavior:'smooth'})}));
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$(a.getAttribute('href'));if(!t)return;
+  const y=a.getAttribute('href')==='#top'?0:t.getBoundingClientRect().top+scrollY;glideTo(y,clamp(Math.abs(y-scrollY)*.18,700,1600))}));
 
 /* ---------- big name wordmark: fit to the viewport width ---------- */
 const company=$('#company'),cBox=company.parentElement;
@@ -568,11 +624,12 @@ const STEP=34; // svh of scroll per disc
 const lum=h=>{const n=parseInt(h.slice(1).length===3?h.slice(1).replace(/./g,'$&$&'):h.slice(1),16);return .299*(n>>16)+.587*(n>>8&255)+.114*(n&255)};
 const SNAP='cubic-bezier(.32,.72,0,1)';
 function swap(el,html,instant){
-  el._want=html;if(instant){el.innerHTML=html;return}
+  el._want=html;if(instant){el.innerHTML=html;el._cur=html;return}
+  if(!el._busy&&el._cur===html)return;
   if(el._busy)return;el._busy=true;
   el.animate([{transform:'translateY(0)'},{transform:'translateY(-115%)'}],{duration:260,easing:SNAP,fill:'forwards'}).finished.then(()=>{
-    el.innerHTML=el._want;
-    el.animate([{transform:'translateY(115%)'},{transform:'translateY(0)'}],{duration:480,easing:SNAP,fill:'forwards'}).finished.then(()=>{el._busy=false;if(el.innerHTML!==el._want)swap(el,el._want)});
+    el.innerHTML=el._want;el._cur=el._want;
+    el.animate([{transform:'translateY(115%)'},{transform:'translateY(0)'}],{duration:480,easing:SNAP,fill:'forwards'}).finished.then(()=>{el._busy=false;if(el._cur!==el._want)swap(el,el._want)});
   });
 }
 const PLAY='<svg viewBox="0 0 62 68" aria-hidden="true"><path d="M2 2 L36 34 L2 66 Q0 64 0 60 V8 Q0 4 2 2Z" fill="#00b8e0"/><path d="M2 2 Q5 0 9 2 L47 23 L36 34Z" fill="#00c868"/><path d="M2 66 L36 34 L47 45 L9 66 Q5 68 2 66Z" fill="#f73448"/><path d="M47 23 L58 29 Q62 31.5 62 34 Q62 36.5 58 39 L47 45 L36 34Z" fill="#ffc400"/></svg>';
@@ -589,7 +646,7 @@ function scribble(){
   return d;
 }
 const C35=Math.cos(35*Math.PI/180),S35=Math.sin(35*Math.PI/180),C52=Math.cos(52*Math.PI/180);
-let frameDt=.016,down=false,hx=0,hy=0;
+let frameDt=.016,down=false,hx=0,hy=0;const noMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const per=()=>Math.min(innerWidth*.28,320);
 
 function makeCarousel(sec){
@@ -620,8 +677,8 @@ function makeCarousel(sec){
     const s=document.createElement('div');s.className='slot';
     const ink=lum(f.p[0])>150?'#1a1a1a':'#f0ecd0';
     s.style.cssText=`--c1:${f.p[0]};--c2:${f.p[1]};--c3:${f.p[2]}55;--ink-c:${ink}`;
-    s.innerHTML=`<svg class="scrib" viewBox="-60 -60 120 120"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/><path pathLength="1"/></g></svg><div class="hit"></div><div class="tilt"><div class="flipper"><div class="face front"><div class="ttl">${esc(f.t)}<small>${esc(CONFIG.initials)}</small></div>${(f.cred??f.stack.slice(0,3).join(' · '))?`<div class="cred">${esc(f.cred??f.stack.slice(0,3).join(' · '))}</div>`:''}</div><div class="face back"></div></div></div>`;
-    s._t={x:0,y:0,p:0};s._tilt=s.querySelector('.tilt');s._hit=s.querySelector('.hit');
+    s.innerHTML=`<svg class="scrib" viewBox="-60 -60 120 120"><path pathLength="1"/></svg><div class="hit"></div><div class="tilt"><div class="flipper"><div class="fl"><div class="face front${f.video?' has-video':''}">${f.video?`<video class="cv" muted loop playsinline preload="none" data-src="${esc(f.video)}" aria-hidden="true"></video><i class="hubring"></i>`:''}<div class="ttl">${esc(f.t)}<small>${esc(CONFIG.initials)}</small></div>${(f.cred??f.stack.slice(0,3).join(' · '))?`<div class="cred">${esc(f.cred??f.stack.slice(0,3).join(' · '))}</div>`:''}</div></div><div class="fl fl-b"><div class="face back"></div></div></div></div>`;
+    s._t={x:0,y:0,p:0,f:0,fv:0};s._hit=s.querySelector('.hit');s._v=s.querySelector('video');
     if(f.cover)loadImg(f.cover).then(im=>{if(im){const fr=s.querySelector('.front');fr.style.setProperty('--cover',`url("${f.cover}")`);fr.classList.add('has-cover')}});
     s.dataset.i=i;stage.appendChild(s);return s;
   });
@@ -643,12 +700,11 @@ function makeCarousel(sec){
   /* layout (from the reference): upcoming disc sits up-right, larger and nearer;
      past discs fall away down-left, smaller, stacking. Discs also spin in-plane as they travel. */
   C.place=()=>{
-    const k=1-Math.exp(-9*frameDt);
+    const k=1-Math.exp(-9*frameDt);let moving=Math.abs(C.curV)>.01||Math.abs(C.target-C.cur)>.002;
     slots.forEach((s,i)=>{
       const d=i-C.cur,a=Math.abs(d);let x,y,sc;
       if(d>=0){x=48*Math.min(d,1)+64*Math.max(d-1,0);y=-13*Math.min(d,1)-24*Math.max(d-1,0);sc=Math.pow(1.25,d)}
       else{x=-(37*Math.min(a,1)+27*Math.max(Math.min(a,2)-1,0)+20*Math.max(a-2,0));y=9*Math.min(a,1)+3*Math.max(a-1,0);sc=Math.pow(.8,a)}
-      s.style.setProperty('--x',(x+1).toFixed(2));s.style.setProperty('--y',y.toFixed(2));s.style.setProperty('--s',sc.toFixed(4));
       s.style.zIndex=100+Math.round(d*10);
       s.classList.toggle('hide',d<-4.5||d>2.3);
       // hover tilt: the point under the cursor sinks into the page
@@ -656,9 +712,18 @@ function makeCarousel(sec){
       if(i===C.hov){const r=s._hit.getBoundingClientRect(),R=Math.max(r.width,r.height)/2||1;
         const sx=(hx-(r.left+r.width/2))/R,sy=(hy-(r.top+r.height/2))/R;
         gx=clamp(sx*C35-sy*S35,-1,1);gy=clamp((sx*S35+sy*C35)/C52,-1,1);gp=1}
+      if(Math.abs(gx-t.x)+Math.abs(gy-t.y)+Math.abs(gp-t.p)>.004)moving=true;
       t.x+=(gx-t.x)*k;t.y+=(gy-t.y)*k;t.p+=(gp-t.p)*k;
-      s._tilt.style.transform=`translateZ(${(-1.2*t.p).toFixed(3)}em) rotateX(${(-11*t.y).toFixed(2)}deg) rotateY(${(11*t.x).toFixed(2)}deg) rotateZ(${(-d*28).toFixed(2)}deg)`;
+      // flip: a light spring towards 0 / 180deg; the back face is swapped in once the disc turns past edge-on
+      const ft=s.classList.contains('flip')?1:0;t.fv+=((ft-t.f)*140-t.fv*17)*Math.min(frameDt,.05);t.f+=t.fv*Math.min(frameDt,.05);
+      if(Math.abs(ft-t.f)<.0005&&Math.abs(t.fv)<.001){t.f=ft;t.fv=0}else moving=true;
+      s.classList.toggle('bk',t.f>.5);
+      // one transform string, no per-frame custom properties: inherited vars changing would make the browser
+      // repaint every disc face (cover image + mask) on every frame
+      const tf=`translate3d(calc(${(x+1).toFixed(2)}*var(--u)*var(--g)),calc(${y.toFixed(2)}*var(--u)*var(--g)),0) scale(${sc.toFixed(4)}) rotateZ(-35deg) rotateX(52deg) translateZ(${(-1.2*t.p).toFixed(3)}em) rotateX(${(-11*t.y).toFixed(2)}deg) rotateY(${(11*t.x).toFixed(2)}deg) rotateZ(${(-d*28).toFixed(2)}deg) rotateY(${(180*t.f).toFixed(2)}deg)`;
+      if(s._tf!==tf){s.style.transform=tf;s._tf=tf}
     });
+    const now=performance.now();if(moving)C.movedAt=now;pin.classList.toggle('rest',now-(C.movedAt||0)>300);
   };
   const slotAt=(x,y)=>{for(const n of document.elementsFromPoint(x,y)){if(n.classList&&n.classList.contains('hit')){const s=n.closest('.slot');if(s&&!s.classList.contains('hide')&&pin.contains(s))return s}}return null};
   C.setHover=i=>{
@@ -679,7 +744,8 @@ function makeCarousel(sec){
   C.inView=()=>{const r=pin.getBoundingClientRect();return r.top<innerHeight*.5&&r.bottom>innerHeight*.5};
   /* horizontal drag (touch keeps vertical scrolling thanks to touch-action:pan-y) */
   let sx=0,st0=0,moved=0,lx=0,lt=0,vel=0;
-  pin.addEventListener('pointerdown',e=>{if(e.button)return;down=true;moved=0;sx=lx=e.clientX;st0=C.target;lt=performance.now();vel=0;pin.setPointerCapture(e.pointerId);pin.classList.add('dragging')});
+  pin.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('a,button'))return; // let links work: no drag/capture when pressing a link
+    down=true;moved=0;sx=lx=e.clientX;st0=C.target;lt=performance.now();vel=0;pin.setPointerCapture(e.pointerId);pin.classList.add('dragging')});
   pin.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));
     const n=performance.now();vel=-(e.clientX-lx)/Math.max(1,n-lt);lx=e.clientX;lt=n;
     if(moved>6)C.target=clamp(st0-dx/per(),-.35,N-.65)});
@@ -695,7 +761,11 @@ function makeCarousel(sec){
     // discs ride an underdamped spring: they swing a touch past each stop and settle back (weight)
     if(down)C.cur+=(C.target-C.cur)*(1-Math.exp(-18*dt));
     else for(let k=0;k<2;k++){const h=dt/2;C.curV+=(95*(C.target-C.cur)-12.5*C.curV)*h;C.cur+=C.curV*h}
-    const r=pin.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return; // off-screen: skip layout
+    const r=pin.getBoundingClientRect(),vis=!(r.bottom<-50||r.top>innerHeight+50);
+    slots.forEach((s,i)=>{const v=s._v;if(!v)return;const a=Math.abs(i-C.cur),want=vis&&!noMotion&&(v.paused?a<.06&&Math.abs(C.curV)<.3:a<.5); // play once settled at the front; paused (cheap) while discs move
+      if(want){if(!v.src)v.src=v.dataset.src;if(v.paused)v.play().then(()=>v.classList.add('on')).catch(()=>{})}
+      else if(!v.paused)v.pause()});
+    if(!vis)return; // off-screen: skip layout
     C.show(Math.round(clamp(C.cur,0,N-1)));C.place();
   };
   C.show(0,true);
@@ -757,9 +827,11 @@ addEventListener('wheel',e=>{
 /* touch / scrollbar: free scrolling, then the page springs onto the nearest disc */
 addEventListener('touchstart',()=>{touching=true;gl=null;spr=null;hvT=null},{passive:true});
 addEventListener('touchend',()=>{touching=false},{passive:true});
-let settleT=0;
+let settleT=0,lastInput=-1e9;
+['wheel','touchstart','touchmove','keydown'].forEach(t=>addEventListener(t,()=>lastInput=performance.now(),{passive:true,capture:true}));
 function settleDisc(){
   if(touching||gl||spr||hvT!==null||down)return;
+  if(performance.now()-lastInput>1500)return; // scrollbar drag / find-in-page etc.: leave the page where the user put it
   for(const C of CS){const top=C.top(),st=C.st(),r=(scrollY-top)/st;
     if(r<=-.02||r>=C.N-1+.02)continue;
     const i=Math.round(r);if(Math.abs(scrollY-(top+i*st))>1)springTo(top+i*st);return}

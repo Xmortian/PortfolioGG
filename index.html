@@ -9,14 +9,16 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--white:#fff;--black:#000;--grey:#f5f5f5;--ease:cubic-bezier(.625,.05,0,1);--snap:cubic-bezier(.32,.72,0,1);
   --display:"Bodoni Moda",serif;--sans:"Inter Tight",Arial,sans-serif;
-  --u:calc(clamp(992px,100vw,3840px)/120)}
-@media(max-width:991px){:root{--u:calc(clamp(768px,100vw,991px)/61.94)}}
+  --u:calc(min(clamp(992px,100vw,3840px)/120,100vh/50))}
+/* the carousel scales with the window width, but is also capped by its height so short or display-scaled
+   windows (e.g. a laptop at 125%) don't get discs and text too big for the screen */
+@media(max-width:991px){:root{--u:calc(min(clamp(768px,100vw,991px)/61.94,100vh/72))}}
 @media(max-width:767px){:root{--u:calc(clamp(480px,100vw,767px)/47.94)}}
 @media(max-width:479px){:root{--u:calc(clamp(320px,100vw,479px)/29.94)}}
 html,body{font-size:1.11111vw}
 @media(max-width:767px){html,body{font-size:4.44444vw}}
 html{scroll-behavior:auto}
-body{font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--black);background:#fafafa;font-weight:700;line-height:1.4;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--black);background:#f6f3ee;font-weight:700;line-height:1.4;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;background:0 0;border:none;outline:none}
 .h-xl{letter-spacing:-.04em;font-size:4.6875em;line-height:.9;font-weight:700}
@@ -32,7 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appeara
    TOP — lenticular hero
    ===================================================================== */
 .hero-track{height:225svh}
-.hero{position:sticky;top:0;background:#fafafa;width:100%;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:1.25rem;overflow:hidden}
+.hero{position:sticky;top:0;background:#f6f3ee;width:100%;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:1.25rem;overflow:hidden}
 .hero__top{visibility:hidden;width:100%;position:relative;z-index:20}
 .ch{display:inline-block;will-change:transform}
 .hero__cta{opacity:0;display:flex;flex-direction:column;width:100%}
@@ -111,7 +113,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appeara
   background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.08) 42%,rgba(255,255,255,.42) 50%,rgba(190,240,255,.12) 56%,transparent 64%)}
 .card .iris{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.18;background:linear-gradient(115deg,#ff6ad5,#ffd36a,#6affc4,#6ab6ff,#c86aff);background-size:300% 100%;background-position:var(--ix,50%) 0}
 
-.preloader{position:fixed;inset:0;z-index:100;background:#fafafa;display:flex;flex-direction:column;justify-content:flex-end;padding:1.25rem}
+.preloader{position:fixed;inset:0;z-index:100;background:#f6f3ee;display:flex;flex-direction:column;justify-content:flex-end;padding:1.25rem}
 .preloader__heading{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
 .preloader .line{display:block;overflow:clip;padding-bottom:.15em;margin-bottom:-.15em}
 .digits{display:flex;font-size:13.5em;line-height:.85;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
@@ -123,10 +125,10 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appeara
 /* =====================================================================
    MIDDLE — project CD carousel (scroll-driven, pinned)
    ===================================================================== */
-.cd{--bg:#efe6d6;--ink:#141210;--grain:multiply;--grain-o:.14;--shade:rgba(60,40,10,.22)}
+.cd{--bg:#ebe4d8;--ink:#1a1611;--grain:multiply;--grain-o:.14;--shade:rgba(60,40,10,.22)}
 /* each section has its own colour, so the page reads as a sequence: light hero → warm sand projects →
    deep navy education → pale sage about → black contact */
-.cd[data-set=education]{--bg:#14202c;--ink:#efe9dc;--grain:screen;--grain-o:.09;--shade:rgba(0,0,0,.5)}
+.cd[data-set=education]{--bg:#3b3029;--ink:#f2e9dc;--grain:screen;--grain-o:.09;--shade:rgba(0,0,0,.5)}
 .cd{--g:1;position:relative;z-index:20;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:500;letter-spacing:-.025em;line-height:1.4;font-size:var(--u);--d:46}
 /* phones: spacing grows with disc size so the front disc's ring (~1.22x its radius) clears its neighbours */
 @media(max-width:767px){.cd{--d:34;--g:calc(var(--d)*.0273)}}
@@ -136,7 +138,9 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appeara
    (desktop keeps the JS wheel detents). Sections taller than the screen still scroll freely inside. */
 html.tsnap{scroll-snap-type:y mandatory}
 html.tsnap.nosnap{scroll-snap-type:none}
-html.tsnap .hero-track,html.tsnap .chap,html.tsnap .contact{scroll-snap-align:start}
+html.tsnap .hero-track,html.tsnap .chap,html.tsnap .contact{scroll-snap-align:start;scroll-snap-stop:always}
+/* scroll-snap-stop:always = a hard stop at the top of every section: a fast swipe can't fly past it.
+   Sections taller than the screen still scroll freely inside before the next stop. */
 .snap{position:absolute;left:0;width:1px;height:1px;pointer-events:none;visibility:hidden;scroll-snap-align:start;scroll-snap-stop:always}
 .grain{display:none}
 /* film grain is baked into the section background (painted once) instead of an animated, blended overlay:
@@ -176,6 +180,8 @@ html.tsnap .hero-track,html.tsnap .chap,html.tsnap .contact{scroll-snap-align:st
 .cd-count{display:block;font-size:.625em;letter-spacing:.2em;margin-top:1.1em;font-variant-numeric:tabular-nums;font-weight:400}
 .cd-head-m{display:none}
 @media(max-width:991px){.cd-head .cd-sec{font-size:3.6em}}
+/* tablets / narrow windows: the section name moves to the top-right so the quotes along the bottom have the full width */
+@media(min-width:768px) and (max-width:991px){.cd-head{top:.6em;bottom:auto}}
 @media(max-width:767px){.cd-head{display:none}
   .cd-head-m{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:.35em}
   .cd-head-m .cd-sec{font-family:var(--display);text-transform:uppercase;letter-spacing:-.05em;font-size:2.6em;line-height:1}.cd-head-m .cd-count{margin:0}}
@@ -241,12 +247,22 @@ html.tsnap .hero-track,html.tsnap .chap,html.tsnap .contact{scroll-snap-align:st
    BOTTOM — about, experience, skills, contact
    ===================================================================== */
 .chap,.contact{position:relative;z-index:20;font-family:var(--sans);font-weight:500;letter-spacing:-.02em;line-height:1.4;padding:7rem 1.25rem 5rem}
-/* chapter colours (continuing the journey): sage about → oxblood experience → lilac skills → ochre leadership → black contact */
-.chap{background:var(--bg);color:var(--ink);--line:color-mix(in srgb,var(--ink) 25%,transparent)}
-.about{--bg:#e4e9e1;--ink:#121612}
-.chap-xp{--bg:#2a1518;--ink:#f3e8e1}
-.chap-sk{--bg:#e6e3f1;--ink:#16141f}
-.chap-ld{--bg:#ecd9a4;--ink:#1b1608}
+/* COLOUR JOURNEY — one warm family, day → night, getting a step darker with every section:
+   paper hero → sand projects → linen about ⟶ (sunset gradient) ⟶ cocoa education → oxblood-brown
+   experience → olive-brown skills → bronze-black leadership → near-black contact.
+   Each chapter can fade in from the previous colour (--prev over --fin) and out to the next (--next over --fout),
+   so section edges blend instead of switching. */
+.chap{background:linear-gradient(var(--prev,var(--bg)),var(--bg) var(--fin,0px),var(--bg) calc(100% - var(--fout,0px)),var(--next,var(--bg)));
+  color:var(--ink);--line:color-mix(in srgb,var(--ink) 25%,transparent)}
+.about{--bg:#ddd2c0;--ink:#1a150f;--prev:#ebe4d8;--fin:9rem;--next:#3b3029;--fout:16rem;padding-bottom:13rem}
+.chap-xp{--bg:#31241f;--ink:#f2e8dc;--prev:#3b3029;--fin:9rem;--next:#262019;--fout:9rem}
+.chap-sk{--bg:#262019;--ink:#efe7db;--next:#1b1712;--fout:9rem}
+.chap-ld{--bg:#1b1712;--ink:#efe6d9;--next:#0e0c0a;--fout:9rem}
+/* skills tiles and leadership cards on the dark night sections */
+.chap-sk .sk-t{background:#efe8dc;color:#1d1813}
+@media(hover:hover){.chap-sk .sk-t:hover{background:#fbf7f0;box-shadow:0 .8rem 1.6rem rgba(0,0,0,.35)}}
+.chap-ld .ld-card{background:rgba(255,236,210,.06);box-shadow:inset 0 0 0 1px rgba(255,236,210,.08)}
+@media(hover:hover){.chap-ld .ld-card:hover{background:rgba(255,236,210,.1);box-shadow:inset 0 0 0 1px rgba(255,236,210,.14),0 1.2rem 2.4rem rgba(0,0,0,.4)}}
 .chap .eyebrow,.contact .eyebrow{padding-top:0}
 .chap-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;padding-bottom:1.2rem;margin-bottom:.4rem;border-bottom:1px solid var(--ink)}
 .chap-title{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:-.05em;line-height:.85;font-size:7rem}
@@ -291,18 +307,22 @@ html.tsnap .hero-track,html.tsnap .chap,html.tsnap .contact{scroll-snap-align:st
 .ab-v b{display:block;font-weight:600}
 #ab-comm .ab-v{text-align:left;opacity:.82}
 #ab-comm .ab-v b{opacity:1}
-.contact{background:#0b0b0b;color:#fafafa;padding-top:6rem;padding-bottom:1.25rem}
+.contact{background:#0e0c0a;color:#f7f1e8;padding-top:6rem;padding-bottom:1.25rem}
 /* the display face has near-invisible hairlines; a soft offset echo in each section's secondary colour sits behind
    the letters so thin strokes get a coloured double, without changing the font. Tune per section with --echo. */
 :root{--echo:#cfcfcf}
-.cd{--echo:#d8c39b}.cd[data-set=education]{--echo:#3e5a74}
-.about{--echo:#8aa67f}.chap-xp{--echo:#7d3a42}.chap-sk{--echo:#c0b8e6}.chap-ld{--echo:#d9b458}.contact{--echo:#2e2e2e}
+.cd{--echo:#d3c1a2}.cd[data-set=education]{--echo:#61503f}
+.about{--echo:#b9a98d}.chap-xp{--echo:#63402f}.chap-sk{--echo:#4d4232}.chap-ld{--echo:#4f3f26}.contact{--echo:#2c251e}
 :is(.intro__stats b,.cd-title,.quote,.cd-sec,.chap-title,.ld-role,.ab-head,.ab-org,.ct-big){text-shadow:.045em .045em 0 var(--echo)}
 .ct-big{text-shadow:.035em .035em 0 var(--echo)}
 .ab-org span{text-shadow:none}
-/* the About heading is the smallest display text, so its sub-pixel hairlines also get a thin outline in the
-   secondary colour, painted behind the letters: hairlines show as green lines, thick strokes keep their weight */
-.ab-head{text-shadow:.05em .05em 0 var(--echo);-webkit-text-stroke:2px #6d8c62;paint-order:stroke fill}
+/* the About heading is the smallest display text: instead of an outline or echo, it uses Bodoni Moda's own
+   optical-size axis set to a text size, so the same typeface draws sturdier hairlines (as the type designer intended
+   for smaller sizes) and stays clean and legible */
+.about .ab-head{text-shadow:none;font-variation-settings:"opsz" 18}
+/* the About headline gets a painted brush swatch behind its text, in a quiet tone of the section */
+.about .ab-head{width:fit-content;position:relative;isolation:isolate}
+.about .ab-head::before{content:"";position:absolute;z-index:-1;inset:-.24em -.32em -.2em -.28em;background:#ccbc9f;-webkit-mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'><path d='M7 17C22 8 58 5 101 7c39 1 72-3 92 4 5 3 3 9-1 13 6 6 7 15-1 22-21 8-60 6-95 8-36 2-66 3-86-5-6-3-5-9-2-13-6-5-7-12-1-19z'/><path d='M16 9c30-6 80-7 120-6l-2 2C96 4 50 6 17 11z M40 56c40 2 90 1 130-3l1 2c-42 4-90 5-131 2z' opacity='.7'/><circle cx='196' cy='6' r='1.8'/><circle cx='190' cy='2.5' r='.9'/><circle cx='3' cy='55' r='1.4'/><circle cx='9' cy='58.5' r='.7'/><circle cx='185' cy='57.5' r='1'/></svg>") center/100% 100% no-repeat;mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'><path d='M7 17C22 8 58 5 101 7c39 1 72-3 92 4 5 3 3 9-1 13 6 6 7 15-1 22-21 8-60 6-95 8-36 2-66 3-86-5-6-3-5-9-2-13-6-5-7-12-1-19z'/><path d='M16 9c30-6 80-7 120-6l-2 2C96 4 50 6 17 11z M40 56c40 2 90 1 130-3l1 2c-42 4-90 5-131 2z' opacity='.7'/><circle cx='196' cy='6' r='1.8'/><circle cx='190' cy='2.5' r='.9'/><circle cx='3' cy='55' r='1.4'/><circle cx='9' cy='58.5' r='.7'/><circle cx='185' cy='57.5' r='1'/></svg>") center/100% 100% no-repeat;transform:rotate(-.8deg);pointer-events:none}
 .ct-big{font-family:var(--display);text-transform:uppercase;font-weight:400;letter-spacing:-.05em;line-height:.92;font-size:9rem;margin:2rem 0 3rem}
 .ct-mail{display:inline-block;font-size:2.4rem;letter-spacing:-.03em;border-bottom:2px solid currentColor;padding-bottom:.1em;transition:opacity .3s}
 .ct-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2.5rem}
@@ -314,6 +334,7 @@ html.tsnap .hero-track,html.tsnap .chap,html.tsnap .contact{scroll-snap-align:st
   .chap,.contact{padding:4.5rem 1rem 3rem}.ld-cards{grid-template-columns:1fr}.ld-card{min-height:0;padding:1.2rem}.ld-logo{width:5rem;height:5rem}.ld-role{font-size:2.1rem;margin-top:1.4rem}.ld-org{font-size:.875rem}.ld-sub{padding:2.2rem 0 .8rem}.chap-title{font-size:2.9rem}.chap-head{flex-wrap:wrap}
   .sk-grid{grid-template-columns:repeat(4,1fr);gap:.4rem}.sk-t{min-height:4.9rem;padding:.6rem;gap:.7rem;border-radius:.5rem}.sk-t svg,.sk-mono{width:1.5rem;height:1.5rem}.sk-mono{font-size:.75rem}.sk-t span{font-size:.6875rem;overflow-wrap:anywhere}.sk-g{padding:1.2rem 0}
   .ab-head{font-size:2rem}.ab-text p,.ab-d,.ab-v{font-size:.875rem}
+  .chap.about{padding-bottom:12rem;--fout:11rem}
   .ab-xp{grid-template-columns:1fr auto;gap:.4rem 1rem}.ab-xp .ab-d{grid-column:1/-1;grid-row:2}
   .ab-org{font-size:1.7rem}.ab-k{min-width:6.5rem}
   .ct-big{font-size:3.6rem}.ct-mail{font-size:1.2rem}.contact{padding-bottom:1rem}.ct-foot{margin-top:4rem}
@@ -335,7 +356,7 @@ const CONFIG={
   role:'Full-stack developer · Dhaka',
   status:'BRACU360 is live on Google Play',
   // small line shown above the big name at the bottom of the hero
-  tagline:'Full-stack developer · Mobile · Web · ML · Hardware',
+  tagline:'Full-stack developer · Mobile · Web · ML · Embedded systems',
   // numbers under the intro at the top: [number, label]
   stats:[['4','years of experience'],['10','projects shipped'],['2','ventures co-founded'],['1,000+','students use BRACU360']],
   email:'nafis40m0@gmail.com',
@@ -345,10 +366,9 @@ const CONFIG={
   // ---- About section (below the projects) ----
   headline:'I build things that are technically solid and genuinely useful.',
   about:[
-    'I’m a Computer Science undergraduate at BRAC University with a strong interest in building things that are both technically solid and genuinely useful. I enjoy working across development, design and creative tooling, from mobile apps to visual content, and I learn by shipping real projects.',
-    'Beyond coursework I’ve worked on personal projects, startups and platforms. BRACU360, a privacy-first, offline-friendly React Native app, is used by 1,000+ BRAC University students. I’ve also built Skyeknet, a chess engine integrated with Lichess, and keep exploring game development and applied systems.',
-    'Beyond programming I have a strong creative and visual background: 6+ years with Adobe Premiere Pro, working knowledge of After Effects and Photoshop, Blender for VFX and 3D animation, and design and prototyping in Figma and Canva.',
-    'I value learning through building, iterating with real feedback, and blending technical and creative skills into practical outcomes.'
+    'I’m a Computer Science undergraduate at BRAC University. I work across development, design and creative tooling, and I learn by shipping real projects, from mobile apps and startups to a chess engine and game development.',
+    'Outside code, I have 6+ years of video editing in Premiere Pro, plus After Effects, Photoshop, Blender for VFX and 3D animation, and Figma for design.',
+    'I like blending the technical and the creative into things people actually use.'
   ],
   // [role, organisation, years, one line]
   experience:[
@@ -486,8 +506,8 @@ const ICONS={"clapper": ["111111", "M2 10h20v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM1.
         <span class="status"><i></i><span data-c="status"></span></span>
         <div class="nav">
           <a href="#work" class="nav__a roll">Projects</a>
-          <a href="#education" class="nav__a roll">Education</a>
           <a href="#about" class="nav__a roll">About</a>
+          <a href="#education" class="nav__a roll">Education</a>
           <a href="#contact" class="nav__cta roll">Contact me</a>
         </div>
       </nav>
@@ -503,7 +523,6 @@ const ICONS={"clapper": ["111111", "M2 10h20v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM1.
 </div>
 
 <section class="cd" id="work" data-set="projects" aria-label="Projects"></section>
-<section class="cd" id="education" data-set="education" aria-label="Education"></section>
 
 <!-- About / experience / skills / contact — all filled from CONFIG -->
 <section class="chap about" id="about" aria-label="About">
@@ -513,6 +532,7 @@ const ICONS={"clapper": ["111111", "M2 10h20v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM1.
     <div class="ab-text" id="ab-text"></div>
   </div>
 </section>
+<section class="cd" id="education" data-set="education" aria-label="Education"></section>
 <section class="chap chap-xp" id="experience" aria-label="Experience">
   <div class="chap-head"><h2 class="chap-title">Experience</h2><span class="eyebrow" id="n-exp"></span></div>
   <div id="ab-exp"></div>
@@ -597,13 +617,47 @@ $$('.roll').forEach(el=>{
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$(a.getAttribute('href'));if(!t)return;
   const y=a.getAttribute('href')==='#top'?0:t.getBoundingClientRect().top+scrollY;glideTo(y,clamp(Math.abs(y-scrollY)*.18,700,1600))}));
 
+/* ---------- disc tick: your UI sound (deck_ui_misc_10.wav, embedded below so it also works from file://)
+   plays each time a new disc comes to the front.
+   Plays nicely with music the visitor is already listening to:
+   - Web Audio, not an <audio> element, so phones don't treat it as "media" and never pause/duck Spotify etc.
+   - on iPhone/iPad the audio session is set to "ambient": it mixes with background music and obeys the silent switch
+   - the audio engine sleeps after a couple of seconds without ticks and whenever the tab is hidden
+   Browsers only allow sound after the visitor's first click/tap/key press; before that, ticks are skipped. */
+const discTick=(()=>{
+  const VOL=.35; // the file peaks at ~63%, so this plays it mid-low; raise/lower to taste
+  const WAV='data:audio/wav;base64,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WQArAJv/d//U/wMAKwDu/7//cP+C//T/YgCYADAAzf+l/9r/TABRACQA1f+c/7v/GQCNAGcAPgDY/5v///9MAI0ANwDW/4r/kf/z/ywAWQAGAK3/fv/H/1kAZQAbAMj/of+z/wYAegBoAAoAmf+P//3/TQCOACoA2/+Y/5f/DQBWAGAA3/+S/6f/7/9LAGEAJACu/2f/sP8mAHgANgDP/4X/rP8VAEwAbAA5AN3/v//x/0EAYwAuAMz/gv+6/+7/VgBGABkAxv+Y/+T/WQCMADcAyf+n/8z/KAA5ACgA5/+U/5D/vf9BADIABQCw/5T/5f9AAHkAWAAGAM3/wf8fAFoAWgACALX/w//3/zEAPQAyANT/rP+7//r/PgA0AO//m/+n//X/KABUAB0A7P/F/+v/LgBPADIA9f/C/8b/6v8jACgAFgDR/7f/2v8XADwAMAD+/9r/1//5/zAANwAUAOP/zP/m/yQALgAOAOD/vf/I/wEANgAyAA4A3v/X//3/MQA6ABYA7f/X/9D//v8UAB8A7P/O/8P/9/8mADAAAwDn/9r//f8YADoAIwADAOL/3P/3/xgAIAD+/97/0f/l/wwAGQAVAPH/2v/m/wwALAAkAAoA4v/h//z/GgAmABMA+f/u//r/CwATABMA/P/m/93/9f8LAA8A9P/m/+P/9P8IABMADgAEAO//8P8BAAwACQD8//D/8v/3/wEAEAAMAPv/6//y/wMAFAARAAkA8//z//j/DAAMAAgA+f/y//X/AgAHAA0A+f/5//D/AAAGABAACAD7//P/9v8AAAYABwD7//r/9P/6/wIACAADAPr/9//7/wMABwAGAP3/+f/1//r/AQACAAEA+//4//r/BwAGAAgA//////f/BQD+/wwA/P8CAPj///8CAAIAAwD///r/+/8AAAUABAADAP7//f/9/wIAAwACAAEA/P/7//v/AQADAAIA/v/9////AAAFAAMAAgD//////v8CAAQABQD8//7//P8DAAQAAwAAAP7/AAD//wIAAAD/////AAD//wAAAAABAP7/AAD+/wEA//8AAAAA/////wEAAAABAAAAAAABAAAAAwD9/wMA/v8EAAAAAgAAAAAAAAABAAIA//8AAP7/AgAAAAAAAAD//wEAAAABAAEA/v8BAP//AQD//wAAAAD+/wIA/v8BAP//AQD/////AQAAAAEA//8AAAAAAAABAAAAAQD//wEA//8BAAAAAQD9//7/AAABAAEA//8AAP//AQD//wIA//8AAAEA//8CAAAAAQAAAP//AAAAAAEAAQD///////8AAAEAAAABAP///////wEAAAAAAP/////+/wAAAQABAAEA//8AAAAAAwABAAAA//8AAAAAAQA=';
+  let ctx=null,buf=null,last=0,idle=0;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return()=>{};
+  try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
+  const sleep=()=>{clearTimeout(idle);if(ctx&&ctx.state==='running')ctx.suspend().catch(()=>{})};
+  const unlock=()=>{
+    if(ctx)return;
+    try{ctx=new AC({latencyHint:'interactive'})}catch(e){return}
+    const bin=atob(WAV.split(',')[1]),a=new Uint8Array(bin.length);for(let i=0;i<a.length;i++)a[i]=bin.charCodeAt(i);
+    ctx.decodeAudioData(a.buffer,b=>{buf=b;idle=setTimeout(sleep,2500)},()=>{});
+    ['pointerdown','keydown','touchend'].forEach(ev=>removeEventListener(ev,unlock));
+  };
+  ['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)sleep()});
+  const play=()=>{
+    const t=ctx.currentTime;if(t-last<.045)return;last=t; // fast flicks: crisp tick-tick, no pile-up
+    const s=ctx.createBufferSource(),g=ctx.createGain();g.gain.value=VOL;s.buffer=buf;s.connect(g).connect(ctx.destination);s.start();
+    clearTimeout(idle);idle=setTimeout(sleep,2500);
+  };
+  return()=>{
+    if(!buf||document.hidden)return;
+    if(ctx.state==='running')play();else ctx.resume().then(play,()=>{});
+  };
+})();
+
 /* ---------- big name wordmark: fit to the viewport width ---------- */
 const company=$('#company'),cBox=company.parentElement;
 function fitName(){cBox.style.fontSize='';const max=parseFloat(getComputedStyle(cBox).fontSize),w=company.getBoundingClientRect().width,avail=innerWidth*.97;if(w>avail)cBox.style.fontSize=(max*avail/w)+'px';
   cBox.style.setProperty('--kx',company.offsetLeft+'px')}
 /* role line: first part on line one, the rest on line two (one line with dots on phones) */
 {const k=$('#kick'),[a,...r]=String(CONFIG.tagline||'').split(' · ');k.innerHTML=`<span>${esc(a)}</span>`+(r.length?`<span>${esc(r.join(' · '))}</span>`:'')}
-fitName();document.fonts.ready.then(fitName);addEventListener('resize',fitName);
+fitName();document.fonts.ready.then(fitName);{let q=0;addEventListener('resize',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fitName()})})}
 
 /* =========================================================
    LENTICULAR PHOTO CARD
@@ -718,12 +772,12 @@ function makeCarousel(sec){
   C.end=()=>C.top()+(N-1)*C.st();
   const snaps=P.map(()=>{const m=document.createElement('i');m.className='snap';m.setAttribute('aria-hidden','true');sec.appendChild(m);return m});
   C.layoutSnaps=()=>{const st=C.st();snaps.forEach((m,i)=>m.style.top=(i*st).toFixed(1)+'px')};
-  C.layoutSnaps();addEventListener('resize',C.layoutSnaps);
+  C.layoutSnaps();{let q=0;addEventListener('resize',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;C.layoutSnaps()})})}
   C.front=()=>Math.round(clamp(C.target,0,N-1));
   C.flip=()=>slots[C.front()].classList.toggle('flip');
   C.goTo=i=>{i=clamp(i,0,N-1);C.target=i;slots.forEach(s=>s.classList.remove('flip'));springTo(C.top()+i*C.st())};
   C.show=(i,instant)=>{
-    if(i===C.shown)return;C.shown=i;const f=P[i];
+    if(i===C.shown)return;if(!instant&&C.shown>=0)discTick();C.shown=i;const f=P[i];
     swap(E.title,esc(f.t),instant);swap(E.role,esc(f.kind),instant);swap(E.stack,f.stack.map(x=>`<span>${esc(x)}</span>`).join(''),instant);swap(E.desc,esc(f.desc||''),instant);
     const L=(f.links||[]).filter(l=>l[1]&&l[1]!=='#');
     swap(E.link,L.length?L.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${l[2]?PLAY:''}${esc(l[0])} ↗</a>`).join('<br>'):'—',instant);
@@ -830,10 +884,11 @@ const CS=$$('.cd[data-set]').map(makeCarousel);
    CDs: detents. A wheel notch / ~60px of trackpad travel clicks to the next disc and the page springs
    onto it. Within one gesture each disc holds ~0.5s (a fresh flick ~0.3s), so momentum can't run away.
    Arriving at a CD section, or reaching its first/last disc, swallows the rest of that gesture. */
-let gl=null,hvT=null,hvPos=0,lockUntil=0,wAcc=0,touching=false,lastWheel=0,spr=null,lastStep=0,wMag=0,edgeHold=false,edgeUntil=0;
+let gl=null,hvT=null,hvPos=0,lockUntil=0,wAcc=0,touching=false,lastWheel=0,spr=null,lastStep=0,wMag=0,edgeHold=false,edgeUntil=0,edgeSec=false;
 const DETENT=110,STEP_MS=430,NEW_MS=260,EDGE_MS=480; // hold within one gesture / hold before a fresh gesture can move again
 function glideTo(y,ms){hvT=null;spr=null;const d=Math.abs(y-scrollY);gl={y0:scrollY,y1:y,t0:performance.now(),ms:ms||clamp(d*.9,450,900)}}
 function springTo(y){hvT=null;gl=null;if(!spr)spr={p:scrollY,v:0,g:y};else spr.g=y}
+const SECS=[...document.querySelectorAll('.chap,.contact')];
 const TSNAP=matchMedia('(hover:none) and (pointer:coarse)').matches;
 if(TSNAP)document.documentElement.classList.add('tsnap');
 let snapOff=false;
@@ -855,7 +910,8 @@ addEventListener('wheel',e=>{
   const now=performance.now(),y=hvT!==null?hvT:spr?spr.g:scrollY,T0=CS[0].top();
   const gap=now-lastWheel;lastWheel=now;
   const mag=Math.abs(dy),fresh=gap>180||mag>wMag*1.8+10;wMag=wMag*.6+mag*.4;
-  if(gap>180||now>edgeUntil)edgeHold=false; // edge hold ends on a pause, or after EDGE_MS anyway
+  if(gap>180||now>edgeUntil||(edgeSec&&fresh))edgeHold=false; // edge hold ends on a pause, or after EDGE_MS anyway
+  // (a section-start stop also ends on a fresh, deliberate flick; it otherwise holds through a long spin or trackpad momentum)
   if(edgeHold){e.preventDefault();return}
   // hero zone (above the first CD section, or scrolling back up from its first disc)
   if((dy>0&&y<T0-1)||(dy<0&&y<=T0+1)){
@@ -866,7 +922,7 @@ addEventListener('wheel',e=>{
     const top=C.top(),st=C.st(),end=top+(C.N-1)*st;
     // scrolling into a CD section from outside: catch it on the edge disc
     if((dy>0&&y<top-1&&y+dy>=top-1)||(dy<0&&y>end+1&&y+dy<=end+1)){
-      e.preventDefault();springTo(dy>0?top:end);edgeHold=true;edgeUntil=now+EDGE_MS;lastStep=now;wAcc=0;return}
+      e.preventDefault();springTo(dy>0?top:end);edgeHold=true;edgeSec=false;edgeUntil=now+EDGE_MS;lastStep=now;wAcc=0;return}
     if((dy>0&&y>=top-1&&y<end-1)||(dy<0&&y>top+1&&y<=end+1)){
       e.preventDefault();
       if(hvT!==null||gl||now<lockUntil){wAcc=0;return}
@@ -877,13 +933,35 @@ addEventListener('wheel',e=>{
       if(Math.abs(wAcc)<DETENT*.55||now-lastStep<wait){if(now-lastStep<wait)wAcc=0;return}
       wAcc=0;lastStep=now;
       const i=clamp(Math.round((y-top)/st)+Math.sign(dy),0,C.N-1);
-      if((i===C.N-1&&dy>0)||(i===0&&dy<0)){edgeHold=true;edgeUntil=now+EDGE_MS}
+      if((i===C.N-1&&dy>0)||(i===0&&dy<0)){edgeHold=true;edgeSec=false;edgeUntil=now+EDGE_MS}
       springTo(top+i*st);return}
   }
+  // the other sections (about, experience, skills, leadership, contact): the wheel stops at each section's start,
+  // in both directions, instead of scrolling straight past it; a fresh scroll then carries on
+  // (the wheel is driven by the page spring here, so the target is always known and a fast spin can't overshoot)
+  e.preventDefault();if(gl)return;
+  const maxY=document.documentElement.scrollHeight-innerHeight,to=clamp(y+dy,0,maxY);
+  for(const s of SECS){const b=Math.min(s.offsetTop,maxY);
+    if((dy>0&&y<b-1&&to>=b-1)||(dy<0&&y>b+1&&to<=b+1)){springTo(b);edgeHold=true;edgeSec=true;edgeUntil=now+1500;return}}
+  springTo(to);
 },{passive:false});
 /* touch / scrollbar: free scrolling, then the page springs onto the nearest disc */
 addEventListener('touchstart',()=>{touching=true;gl=null;spr=null;hvT=null},{passive:true});
 addEventListener('touchend',()=>{touching=false},{passive:true});
+/* leaving a carousel on a phone: past the last disc there is a full screen of travel while the pinned disc scrolls
+   away, so an ordinary flick can bounce back onto the last disc. A real upward flick there (not a slow drag) carries
+   on to the start of the next section once the native scroll has settled. */
+if(TSNAP){let tS=null;
+  addEventListener('touchstart',e=>{const t=e.touches[0];tS=t&&{y:t.clientY,t:performance.now(),sy:scrollY}},{passive:true});
+  addEventListener('touchend',e=>{
+    const t=e.changedTouches[0];if(!tS||!t)return;const fy=tS.y-t.clientY,dt=performance.now()-tS.t,sy=tS.sy;tS=null;
+    if(fy<60||fy/dt<.45)return; // a quick upward flick (≥0.45 px/ms), not a slow drag
+    const C=CS.find(C=>Math.abs(sy-(C.top()+(C.N-1)*C.st()))<3);if(!C)return;
+    const end=C.top()+(C.N-1)*C.st(),exit=C.sec.offsetTop+C.sec.offsetHeight;
+    let q=0;const quiet=()=>{clearTimeout(q);q=setTimeout(done,140)},
+      done=()=>{removeEventListener('scroll',quiet);if(!touching&&Math.abs(scrollY-end)<6)glideTo(exit,650)};
+    addEventListener('scroll',quiet,{passive:true});quiet();setTimeout(()=>{removeEventListener('scroll',quiet)},2000);
+  },{passive:true})}
 let settleT=0,lastInput=-1e9;
 ['wheel','touchstart','touchmove','keydown'].forEach(t=>addEventListener(t,()=>lastInput=performance.now(),{passive:true,capture:true}));
 function settleDisc(){
@@ -923,7 +1001,8 @@ let prev=performance.now(),clock=0;const heroEl=$('.hero'),heroDrift=[$('#hero-t
     const q=ease(clamp(u/.82,0,1)),spin=360*ease(clamp(u/.76,0,1)),arc=Math.sin(Math.PI*q),sink=ease(clamp((u-.7)/.3,0,1));
     recede.style.transform=`translate3d(${(arc*7-5*q).toFixed(2)}vw,${(q*18+sink*32).toFixed(2)}vh,0) scale(${(1-.45*q).toFixed(4)})`;
     rig.style.transform=`rotateX(${((rx-6)*(1-q*.5)).toFixed(2)}deg) rotateY(${(ry*(1-q*.6)+spin).toFixed(2)}deg) rotateZ(${(2+ry*.06-arc*8).toFixed(2)}deg)`;
-    const g=Math.round(250-22*ease(clamp(sp/PIN,0,1)));heroEl.style.backgroundColor=`rgb(${g},${g},${g})`;
+    // warm paper (#f6f3ee) dims to the projects sand (#ebe4d8), so the hero hands over seamlessly
+    const hk=ease(clamp(sp/PIN,0,1)),mix=(a,b)=>Math.round(a+(b-a)*hk);heroEl.style.backgroundColor=`rgb(${mix(246,235)},${mix(243,228)},${mix(238,216)})`;
     // while the hero is pinned, its content still drifts up a little, so the page visibly moves with the animation
     const nr=company.getBoundingClientRect(),base=nr.bottom-nr.height*.2;
     scene.style.clipPath=`inset(0 0 ${Math.max(0,innerHeight-base).toFixed(1)}px 0)`;

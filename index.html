@@ -56,7 +56,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appeara
 .hero__intro{align-self:flex-end;width:min(31rem,42vw);margin-top:3.2rem}
 .hero__intro .eyebrow{padding-top:0;opacity:.6}
 .intro__txt{font-size:1.75rem;font-weight:500;letter-spacing:-.035em;line-height:1.14;margin-top:.9rem}
-.intro__stats{display:flex;gap:1.5rem;margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid rgba(0,0,0,.12)}
+.intro__stats{display:flex;justify-content:space-between;gap:1.5rem;margin-top:1.8rem;padding:1.15rem 1.4rem 1.2rem;background:#1b1815;color:#f3ede4;border-radius:.5rem;--echo:#4a4138}
 .intro__stats b{display:block;font-family:var(--display);font-weight:400;font-size:2.25rem;letter-spacing:-.05em;line-height:1}
 .intro__stats span{display:block;font-size:.75rem;font-weight:500;opacity:.6;margin-top:.35rem;max-width:8rem;line-height:1.25}
 .hero__bottom{display:flex;justify-content:center;align-items:center;margin-bottom:-.2em;position:relative;z-index:11;font-size:13.5em;line-height:1}
@@ -132,6 +132,9 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appeara
 .cd{--g:1;position:relative;z-index:20;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:500;letter-spacing:-.025em;line-height:1.4;font-size:var(--u);--d:46}
 /* phones: spacing grows with disc size so the front disc's ring (~1.22x its radius) clears its neighbours */
 @media(max-width:767px){.cd{--d:34;--g:calc(var(--d)*.0273)}}
+/* phones: the neighbours fan out vertically instead (next disc rises from the lower right, the previous one sits
+   upper left), so they fill the space above and below the front disc the way they do on desktop */
+@media(max-width:767px){.cd{--gx:.62;--gy:-1.6}}
 .cd-pin{position:sticky;top:0;height:100svh;overflow:hidden;cursor:grab;touch-action:pan-y;outline:none;user-select:none;-webkit-user-select:none}
 .cd-pin.dragging{cursor:grabbing}
 /* touch screens: the browser's own scroll snapping gives each disc a stop a fling can't skip
@@ -322,7 +325,8 @@ html.tsnap .hero-track,html.tsnap .chap,html.tsnap .contact{scroll-snap-align:st
 .about .ab-head{text-shadow:none;font-variation-settings:"opsz" 18}
 /* the About headline gets a painted brush swatch behind its text, in a quiet tone of the section */
 .about .ab-head{width:fit-content;position:relative;isolation:isolate}
-.about .ab-head::before{content:"";position:absolute;z-index:-1;inset:-.24em -.32em -.2em -.28em;background:#ccbc9f;-webkit-mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'><path d='M7 17C22 8 58 5 101 7c39 1 72-3 92 4 5 3 3 9-1 13 6 6 7 15-1 22-21 8-60 6-95 8-36 2-66 3-86-5-6-3-5-9-2-13-6-5-7-12-1-19z'/><path d='M16 9c30-6 80-7 120-6l-2 2C96 4 50 6 17 11z M40 56c40 2 90 1 130-3l1 2c-42 4-90 5-131 2z' opacity='.7'/><circle cx='196' cy='6' r='1.8'/><circle cx='190' cy='2.5' r='.9'/><circle cx='3' cy='55' r='1.4'/><circle cx='9' cy='58.5' r='.7'/><circle cx='185' cy='57.5' r='1'/></svg>") center/100% 100% no-repeat;mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'><path d='M7 17C22 8 58 5 101 7c39 1 72-3 92 4 5 3 3 9-1 13 6 6 7 15-1 22-21 8-60 6-95 8-36 2-66 3-86-5-6-3-5-9-2-13-6-5-7-12-1-19z'/><path d='M16 9c30-6 80-7 120-6l-2 2C96 4 50 6 17 11z M40 56c40 2 90 1 130-3l1 2c-42 4-90 5-131 2z' opacity='.7'/><circle cx='196' cy='6' r='1.8'/><circle cx='190' cy='2.5' r='.9'/><circle cx='3' cy='55' r='1.4'/><circle cx='9' cy='58.5' r='.7'/><circle cx='185' cy='57.5' r='1'/></svg>") center/100% 100% no-repeat;transform:rotate(-.8deg);pointer-events:none}
+:root{--spl:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'><path d='M7 17C22 8 58 5 101 7c39 1 72-3 92 4 5 3 3 9-1 13 6 6 7 15-1 22-21 8-60 6-95 8-36 2-66 3-86-5-6-3-5-9-2-13-6-5-7-12-1-19z'/><path d='M16 9c30-6 80-7 120-6l-2 2C96 4 50 6 17 11z M40 56c40 2 90 1 130-3l1 2c-42 4-90 5-131 2z' opacity='.7'/><circle cx='196' cy='6' r='1.8'/><circle cx='190' cy='2.5' r='.9'/><circle cx='3' cy='55' r='1.4'/><circle cx='9' cy='58.5' r='.7'/><circle cx='185' cy='57.5' r='1'/></svg>")}
+.about .ab-head::before{content:"";position:absolute;z-index:-1;inset:-.24em -.32em -.2em -.28em;background:#ccbc9f;-webkit-mask:var(--spl) center/100% 100% no-repeat;mask:var(--spl) center/100% 100% no-repeat;transform:rotate(-.8deg);pointer-events:none}
 .ct-big{font-family:var(--display);text-transform:uppercase;font-weight:400;letter-spacing:-.05em;line-height:.92;font-size:9rem;margin:2rem 0 3rem}
 .ct-mail{display:inline-block;font-size:2.4rem;letter-spacing:-.03em;border-bottom:2px solid currentColor;padding-bottom:.1em;transition:opacity .3s}
 .ct-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2.5rem}
@@ -331,8 +335,8 @@ html.tsnap .hero-track,html.tsnap .chap,html.tsnap .contact{scroll-snap-align:st
 .ct-foot{display:flex;justify-content:space-between;margin-top:7rem;font-size:.8125rem;opacity:.55}
 @media(max-width:991px){.ab-intro{grid-template-columns:1fr;gap:1.5rem}.ld-cards{grid-template-columns:1fr 1fr}.ld-list{grid-template-columns:1fr}.chap-title{font-size:4.5rem}.sk-g,.sk-spoken{grid-template-columns:1fr;gap:.8rem}.ab-head{font-size:2.6rem;max-width:14em}}
 @media(max-width:767px){
-  .chap,.contact{padding:4.5rem 1rem 3rem}.ld-cards{grid-template-columns:1fr}.ld-card{min-height:0;padding:1.2rem}.ld-logo{width:5rem;height:5rem}.ld-role{font-size:2.1rem;margin-top:1.4rem}.ld-org{font-size:.875rem}.ld-sub{padding:2.2rem 0 .8rem}.chap-title{font-size:2.9rem}.chap-head{flex-wrap:wrap}
-  .sk-grid{grid-template-columns:repeat(4,1fr);gap:.4rem}.sk-t{min-height:4.9rem;padding:.6rem;gap:.7rem;border-radius:.5rem}.sk-t svg,.sk-mono{width:1.5rem;height:1.5rem}.sk-mono{font-size:.75rem}.sk-t span{font-size:.6875rem;overflow-wrap:anywhere}.sk-g{padding:1.2rem 0}
+  .chap,.contact{padding:4.5rem 1rem 3rem}.ld-cards{grid-template-columns:1fr}.ld-cards{gap:.6rem}.ld-card{min-height:0;padding:.9rem 1rem;border-radius:.75rem}.ld-logo{width:3.2rem;height:3.2rem;border-radius:.5rem}.ld-role{font-size:1.45rem;margin-top:.8rem}.ld-org{font-size:.78rem;margin-top:.4rem}.chap-ld .chap-title{font-size:2.4rem}.ld-sub{padding:2.2rem 0 .8rem}.chap-title{font-size:2.9rem}.chap-head{flex-wrap:wrap}
+  .sk-grid{grid-template-columns:repeat(4,1fr);gap:.4rem}.sk-t{min-height:3.7rem;padding:.5rem;gap:.45rem;border-radius:.45rem}.sk-t svg,.sk-mono{width:1.05rem;height:1.05rem}.sk-mono{font-size:.55rem}.sk-t span{font-size:.625rem;overflow-wrap:anywhere}.sk-g{padding:1.2rem 0}
   .ab-head{font-size:2rem}.ab-text p,.ab-d,.ab-v{font-size:.875rem}
   .chap.about{padding-bottom:12rem;--fout:11rem}
   .ab-xp{grid-template-columns:1fr auto;gap:.4rem 1rem}.ab-xp .ab-d{grid-column:1/-1;grid-row:2}
@@ -354,7 +358,7 @@ const CONFIG={
   initials:'MN',
   intro:'Full-stack developer and Computer Science student at BRAC University. I build end-to-end systems across mobile, web, machine learning and embedded hardware.',
   role:'Full-stack developer · Dhaka',
-  status:'BRACU360 is live on Google Play',
+  status:'Open to software, embedded & creative roles',
   // small line shown above the big name at the bottom of the hero
   tagline:'Full-stack developer · Mobile · Web · ML · Embedded systems',
   // numbers under the intro at the top: [number, label]
@@ -409,31 +413,31 @@ const CONFIG={
   // Projects, one per CD. cover = square image on the disc.
   // links: [label, url]; a url of '#' is hidden. notes = the two short lines under the disc.
   projects:[
-    {t:'BRACU360',kind:'Android app',stack:['React Native','Expo','Google ML Kit','Python','Supabase'],cover:'images/projects/bracu360.jpg',cred:'Offline-friendly app',
+    {t:'BRACU360',kind:'Mobile app · Android',stack:['React Native','Expo','Google ML Kit','Python','Supabase'],cover:'images/projects/bracu360.jpg',cred:'Offline-friendly app',
      desc:'A privacy-first, offline-friendly app on the Play Store, used by 1,000+ BRAC University students to manage schedules, courses, notes and deadlines, find friends and calculate CGPA.',
      links:[['Google Play','https://play.google.com/store/apps/details?id=com.bracu360.mobileapp',1],['GitHub','#']],
      notes:[['Used by','1,000+ BRAC University students'],['Features','Routine, friends, CGPA and notes']],p:['#5ea2ff','#1d3f8f','#7fb3ff','#eaf2ff']},
-    {t:'Skyeknet',kind:'Chess engine',stack:['C#','.NET','HTML'],cover:'images/projects/skyeknet.jpg',cred:'',
+    {t:'Skyeknet',kind:'Chess engine · Lichess bot',stack:['C#','.NET','HTML'],cover:'images/projects/skyeknet.jpg',cred:'',
      desc:'A fully functional chess engine with offline and online play, integrated with Lichess.',
      links:[['itch.io','https://xmortian.itch.io/chessbot-skyeknet'],['Lichess','https://lichess.org/@/SkyeKnet']],
      notes:[['What it is','A fully working chess engine'],['Plays on','Lichess, online and offline']],p:['#8f7bff','#1c1640','#c8b6ff','#f0ecff']},
-    {t:'EVE',kind:'AI desk assistant',stack:['Gemini AI','Embedded systems','Python'],cover:'images/projects/eve.jpg',cred:'',
+    {t:'EVE',kind:'Embedded systems · AI assistant',stack:['Gemini AI','Embedded systems','Python'],cover:'images/projects/eve.jpg',cred:'',
      desc:'A desk assistant inspired by EVE, the robot from the movie WALL-E, powered by Gemini AI. It answers queries, executes voice commands, streams audio, plays radio and news, sings, dances and runs games.',
      links:[['GitHub','#']],
      notes:[['Inspired by','EVE from the movie WALL-E'],['What it does','Voice commands and live answers']],p:['#ff7ab6','#5a0f36','#ffb3d6','#fff']},
-    {t:'Toppers Trust',kind:'Co-founder · Web platform',stack:['PostgreSQL','Express','React','Node.js'],cover:'images/projects/toppers-trust.jpg',cred:'',
+    {t:'Toppers Trust',kind:'Website · Co-founded',stack:['PostgreSQL','Express','React','Node.js'],cover:'images/projects/toppers-trust.jpg',cred:'',
      desc:'A tutor-finder platform connecting 50+ students with qualified tutors. I co-founded it and lead the system architecture and development on a PERN stack.',
      links:[['Live site','https://toppers-trust-advanced-tutor-finder.vercel.app/'],['GitHub','https://github.com/Xmortian/ToppersTrust---Advanced-Tutor-Finder']],
      notes:[['My role','Co-founder and developer'],['What it does','Connects students with tutors']],p:['#ffb347','#7a3e00','#ffd08a','#1a1a1a']},
-    {t:'Reslv',kind:'Support + sprint platform',stack:['React','Node.js','Express','MongoDB','Gemini API','Stripe'],cover:'images/projects/reslv.jpg',cred:'',
+    {t:'Reslv',kind:'Website · Support + sprint platform',stack:['React','Node.js','Express','MongoDB','Gemini API','Stripe'],cover:'images/projects/reslv.jpg',cred:'',
      desc:'One system for customer tickets and engineering sprints. Tickets escalate through a delegation chain and promote into sprint tasks, with a Gemini chatbot, Stripe billing and Google Calendar capacity planning.',
      links:[['Live site','https://reslv.vercel.app/'],['GitHub','https://github.com/shimul47/Reslv---Sprint-Planner']],
      notes:[['What it does','Support tickets meet engineering sprints'],['Includes','Gemini chatbot and Stripe billing']],p:['#3fd9b4','#0b4d43','#7cf0d4','#eafff9']},
-    {t:'Little Nightmares II in OpenGL',kind:'3D game · Computer graphics',stack:['Python','PyOpenGL','GLUT'],cover:'images/projects/little-nightmares.jpg',cred:'',
-     desc:'A 3D survival-horror game inspired by Little Nightmares II, built from scratch in Python with PyOpenGL. Explore a furnished house by flashlight, hide in safe zones and fend off mannequins that close in, across three levels, with a cinematic camera intro and first- and third-person views.',
+    {t:'Little Nightmares II in OpenGL',kind:'Game level remake · Computer graphics',stack:['Python','PyOpenGL','GLUT'],cover:'images/projects/little-nightmares.jpg',cred:'',
+     desc:'A level from Little Nightmares II, remodified and rebuilt from scratch in Python with PyOpenGL. Explore a furnished house by flashlight, hide in safe zones and fend off mannequins that close in, with a cinematic camera intro and first- and third-person views.',
      links:[['GitHub','https://github.com/Xmortian/Little-Nightmares-2-in-OpenGL']],
-     notes:[['Built with','Python, PyOpenGL and GLUT'],['Gameplay','Flashlight, mannequins, three levels']],p:['#9fb4c7','#0b0f14','#cfe0ee','#fff']},
-    {t:'Multimodal Emotion Detection',kind:'Machine learning',stack:['Python','PyTorch','OpenCV','faster-whisper','Transformers'],cover:'images/projects/emotion-engine.jpg',cred:'',
+     notes:[['What it is','A remodified level, rebuilt in OpenGL'],['Gameplay','Flashlight, safe zones, mannequins']],p:['#9fb4c7','#0b0f14','#cfe0ee','#fff']},
+    {t:'Multimodal Emotion Detection',kind:'ML · Computer vision · NLP',stack:['Python','PyTorch','OpenCV','faster-whisper','Transformers'],cover:'images/projects/emotion-engine.jpg',cred:'',
      desc:'A real-time system that reads emotion from both your face and your voice at once, and flags sarcasm or masked emotion live when the two disagree.',
      links:[['GitHub','https://github.com/Xmortian/Multimodal-Emotion-Detection']],
      notes:[['What it does','Reads emotion from face and voice'],['Flags','Sarcasm and masked emotion']],p:['#ff6b5e','#4d0f0a','#ffa59c','#fff']},
@@ -807,7 +811,7 @@ function makeCarousel(sec){
       s.classList.toggle('bk',t.f>.5);
       // one transform string, no per-frame custom properties: inherited vars changing would make the browser
       // repaint every disc face (cover image + mask) on every frame
-      const tf=`translate3d(calc(${(x+1).toFixed(2)}*var(--u)*var(--g)),calc(${y.toFixed(2)}*var(--u)*var(--g)),0) scale(${sc.toFixed(4)}) rotateZ(-35deg) rotateX(52deg) translateZ(${(-1.2*t.p).toFixed(3)}em) rotateX(${(-11*t.y).toFixed(2)}deg) rotateY(${(11*t.x).toFixed(2)}deg) rotateZ(${(-d*28).toFixed(2)}deg) rotateY(${(180*t.f).toFixed(2)}deg)`;
+      const tf=`translate3d(calc(${(x+1).toFixed(2)}*var(--u)*var(--g)*var(--gx,1)),calc(${y.toFixed(2)}*var(--u)*var(--g)*var(--gy,1)),0) scale(${sc.toFixed(4)}) rotateZ(-35deg) rotateX(52deg) translateZ(${(-1.2*t.p).toFixed(3)}em) rotateX(${(-11*t.y).toFixed(2)}deg) rotateY(${(11*t.x).toFixed(2)}deg) rotateZ(${(-d*28).toFixed(2)}deg) rotateY(${(180*t.f).toFixed(2)}deg)`;
       if(s._tf!==tf){s.style.transform=tf;s._tf=tf}
     });
     const now=performance.now();if(moving)C.movedAt=now;pin.classList.toggle('rest',now-(C.movedAt||0)>300);

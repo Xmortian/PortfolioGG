@@ -14,7 +14,7 @@
    windows (e.g. a laptop at 125%) don't get discs and text too big for the screen */
 @media(max-width:991px){:root{--u:calc(min(clamp(768px,100vw,991px)/61.94,100vh/72))}}
 @media(max-width:767px){:root{--u:calc(clamp(480px,100vw,767px)/47.94)}}
-@media(max-width:479px){:root{--u:calc(clamp(320px,100vw,479px)/29.94)}}
+@media(max-width:479px){:root{--u:calc(clamp(320px,100vw,479px)/26)}}
 html,body{font-size:1.11111vw}
 @media(max-width:767px){html,body{font-size:4.44444vw}}
 html{scroll-behavior:auto}
@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appeara
 /* =====================================================================
    TOP — lenticular hero
    ===================================================================== */
-.hero-track{height:225svh}
+.hero-track{height:225svh;position:relative}
 .hero{position:sticky;top:0;background:#f6f3ee;width:100%;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:1.25rem;overflow:hidden}
 .hero__top{visibility:hidden;width:100%;position:relative;z-index:20}
 .ch{display:inline-block;will-change:transform}
@@ -129,9 +129,9 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appeara
 .cd{--g:1;position:relative;z-index:20;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:500;letter-spacing:-.025em;line-height:1.4;font-size:var(--u);--d:46}
 /* phones: spacing grows with disc size so the front disc's ring (~1.22x its radius) clears its neighbours */
 @media(max-width:767px){.cd{--d:34;--g:calc(var(--d)*.0273)}}
-/* phones: the neighbours fan out vertically instead (next disc rises from the lower right, the previous one sits
-   upper left), so they fill the space above and below the front disc the way they do on desktop */
-@media(max-width:767px){.cd{--gx:.62;--gy:-1.6}}
+/* phones: same layout as desktop (next disc upper right, previous lower left), just packed closer so the
+   neighbours peek into the space around the front disc */
+@media(max-width:767px){.cd{--gx:.74;--gy:1.2}}
 .cd-pin{position:sticky;top:0;height:100svh;overflow:hidden;cursor:grab;touch-action:pan-y;outline:none;user-select:none;-webkit-user-select:none}
 .cd-pin.dragging{cursor:grabbing}
 /* touch screens: the browser's own scroll snapping gives each disc a stop a fling can't skip
@@ -162,11 +162,12 @@ html.tsnap .hero-track,html.tsnap .chap,html.tsnap .contact{scroll-snap-align:st
 .eyebrow{font-size:.625em;letter-spacing:.2em;text-transform:uppercase;line-height:1.3;padding-top:.5em;font-weight:400;white-space:nowrap}
 .val{font-size:1.125em;text-align:right;line-height:1.4}
 .v-stack span{display:block}
-@media(max-width:767px){.v-stack span{display:inline}.v-stack span+span::before{content:" · "}}
 .val a{pointer-events:auto;border-bottom:1px solid currentColor;display:inline-flex;align-items:center;gap:.3em;white-space:nowrap}
 .val a svg{width:.8em;height:.85em}
 .desc{font-size:.95em;line-height:1.35;padding-top:.6em;opacity:.8;max-width:22em}
-@media(max-width:767px){.desc{font-size:.85em}}
+/* phones: the description sits at the bottom of the screen, under the discs, so the disc gets the middle */
+@media(max-width:767px){.desc{font-size:.95em;max-width:none;padding-top:0}
+  .cd .info>.mask:has(>.desc){position:absolute;left:.5em;right:.5em;bottom:.8em}}
 .reviews{display:flex;gap:.5em;justify-content:center;align-items:flex-start;margin:0 auto;padding-bottom:2.5em;min-height:7em}
 @media(max-width:991px){.reviews{padding-bottom:6em}}
 @media(max-width:767px){.reviews{display:none}}
@@ -480,6 +481,8 @@ const ICONS={"clapper": ["111111", "M2 10h20v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM1.
 </div>
 
 <div class="hero-track" id="top">
+  <!-- touch screens: stops inside the card animation, so one swipe plays part of it instead of all of it (desktop has no snapping) -->
+  <span class="snap" style="top:42svh"></span><span class="snap" style="top:84svh"></span><span class="snap" style="top:125svh"></span>
 <section class="hero">
 <!-- lenticular card (fixed; spins, then sinks behind the name and is cut off at its baseline) -->
 <div class="scene" id="scene" aria-hidden="true">
@@ -706,21 +709,21 @@ const STEP=34; // svh of scroll per disc
 const lum=h=>{const n=parseInt(h.slice(1).length===3?h.slice(1).replace(/./g,'$&$&'):h.slice(1),16);return .299*(n>>16)+.587*(n>>8&255)+.114*(n&255)};
 const SNAP='cubic-bezier(.32,.72,0,1)';
 function swap(el,html,instant){
-  el._want=html;if(instant){el.innerHTML=html;el._cur=html;return}
+  el._want=html;if(instant){if(el._busy){el.getAnimations().forEach(a=>a.cancel());el._busy=false}el.innerHTML=html;el._cur=html;return}
   if(!el._busy&&el._cur===html)return;
   if(el._busy)return;el._busy=true;
-  el.animate([{transform:'translateY(0)'},{transform:'translateY(-115%)'}],{duration:260,easing:SNAP,fill:'forwards'}).finished.then(()=>{
+  el.animate([{transform:'translateY(0)'},{transform:'translateY(-115%)'}],{duration:260,easing:SNAP,fill:'forwards'}).finished.then(()=>{if(!el._busy)return;
     el.innerHTML=el._want;el._cur=el._want;
-    el.animate([{transform:'translateY(115%)'},{transform:'translateY(0)'}],{duration:480,easing:SNAP,fill:'forwards'}).finished.then(()=>{el._busy=false;if(el._cur!==el._want)swap(el,el._want)});
-  });
+    el.animate([{transform:'translateY(115%)'},{transform:'translateY(0)'}],{duration:480,easing:SNAP,fill:'forwards'}).finished.then(()=>{el._busy=false;if(el._cur!==el._want)swap(el,el._want)},()=>{});
+  },()=>{});
 }
 const PLAY='<svg viewBox="0 0 62 68" aria-hidden="true"><path d="M2 2 L36 34 L2 66 Q0 64 0 60 V8 Q0 4 2 2Z" fill="#00b8e0"/><path d="M2 2 Q5 0 9 2 L47 23 L36 34Z" fill="#00c868"/><path d="M2 66 L36 34 L47 45 L9 66 Q5 68 2 66Z" fill="#f73448"/><path d="M47 23 L58 29 Q62 31.5 62 34 Q62 36.5 58 39 L47 45 L36 34Z" fill="#ffc400"/></svg>';
 const splitQ=q=>{const w=q.split(' ');if(w.length<2)return`<span>“${q}”</span>`;let b=1,bd=1e9;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' ').length,c=w.slice(i).join(' ').length;if(Math.abs(a-c)<bd){bd=Math.abs(a-c);b=i}}return`<span>“${w.slice(0,b).join(' ')}</span><span>${w.slice(b).join(' ')}”</span>`};
 const pad2=n=>String(n).padStart(2,'0');
 /* hand-drawn scribble ring */
-function scribble(){
+function scribble(tight){ // tight (phones): the discs sit close, so the ring hugs the disc with less wobble
   const pts=[],turns=1.28+Math.random()*.22,n=72,ph=Math.random()*6.283,a1=Math.random()*6.283,a2=Math.random()*6.283;
-  for(let i=0;i<=n;i++){const t=i/n,th=ph+t*turns*6.283,r=54.5+2.6*Math.sin(2*th+a1)+1.5*Math.sin(5*th+a2)+t*4;
+  for(let i=0;i<=n;i++){const t=i/n,th=ph+t*turns*6.283,r=tight?52.5+1.3*Math.sin(2*th+a1)+.8*Math.sin(5*th+a2)+t*2.2:54.5+2.6*Math.sin(2*th+a1)+1.5*Math.sin(5*th+a2)+t*4;
     pts.push([r*Math.cos(th),r*Math.sin(th)*(.97+.03*Math.sin(th+a1))])}
   const f=v=>v.toFixed(2);let d=`M${f(pts[0][0])} ${f(pts[0][1])}`;
   for(let i=0;i<n;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(n,i+2)];
@@ -815,7 +818,7 @@ function makeCarousel(sec){
     if(i===C.hov)return;
     if(C.hov>=0)slots[C.hov].classList.remove('hov');
     C.hov=i;pin.classList.toggle('hovering',i>=0);
-    if(i>=0){slots[i].querySelector('.scrib path').setAttribute('d',scribble());slots[i].classList.add('hov')}
+    if(i>=0){slots[i].querySelector('.scrib path').setAttribute('d',scribble(innerWidth<=767));slots[i].classList.add('hov')}
   };
   pin.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;C.inPin=true;hx=e.clientX;hy=e.clientY});
   pin.addEventListener('pointerleave',()=>{C.inPin=false;C.setHover(-1)});
@@ -846,7 +849,7 @@ function makeCarousel(sec){
     // discs ride an underdamped spring: they swing a touch past each stop and settle back (weight)
     if(down)C.cur+=(C.target-C.cur)*(1-Math.exp(-18*dt));
     else for(let k=0;k<2;k++){const h=dt/2;C.curV+=(95*(C.target-C.cur)-12.5*C.curV)*h;C.cur+=C.curV*h}
-    const r=pin.getBoundingClientRect(),vis=!(r.bottom<-50||r.top>innerHeight+50);
+    const r=C.rect||pin.getBoundingClientRect(),vis=!(r.bottom<-50||r.top>innerHeight+50);
     slots.forEach((s,i)=>{const v=s._v;if(!v)return;const a=Math.abs(i-C.cur),want=vis&&!noMotion&&(v.paused?a<.06&&Math.abs(C.curV)<.3:a<.5); // play once settled at the front; paused (cheap) while discs move
       if(want){if(!v.src)v.src=v.dataset.src;if(v.paused)v.play().then(()=>v.classList.add('on')).catch(()=>{})}
       else if(!v.paused)v.pause()});
@@ -854,22 +857,26 @@ function makeCarousel(sec){
       // and the front disc has rested ~0.7s (so it is seen drawing, also on the first disc)
       const pinned=r.top>-2&&r.top<2;if(!pinned||down)C.movedAt=now;
       const f=C.front(),want=vis&&Math.abs(C.cur-f)<.02&&now-(C.movedAt||0)>700?f:-1;if(want!==C.hov)C.setHover(want)}
-    if(!vis)return; // off-screen: skip layout
-    C.show(Math.round(clamp(C.cur,0,N-1)));C.place();
+    // off-screen: skip layout, but stay parked on the disc the scroll position says, text included, so a fast
+    // scrollbar jump back into the section starts in the right place instead of spinning and re-animating the text
+    if(!vis){if(!down){C.cur=C.target;C.curV=0;C.show(Math.round(clamp(C.target,0,N-1)),true)}return}
+    // a fast scrollbar drag runs through several discs a second: the text keeps up instantly instead of animating each one
+    C.show(Math.round(clamp(C.cur,0,N-1)),Math.abs(C.curV)>4);C.place();
   };
   C.show(0,true);
   /* phones: the text sits on top, so the discs get the space under the tallest text block of the section,
      and shrink if that space is short */
   C.fit=()=>{
     const info=q('.info');
-    if(innerWidth>767){stage.style.top='';sec.style.removeProperty('--d');return}
-    const keep=C.shown;let maxB=0;const pr=pin.getBoundingClientRect();
-    P.forEach((_,i)=>{C.shown=-1;C.show(i,true);maxB=Math.max(maxB,info.getBoundingClientRect().bottom-pr.top)});
+    if(innerWidth>767){stage.style.top=stage.style.bottom='';sec.style.removeProperty('--d');return}
+    const keep=C.shown,dm=q('.desc').parentNode;let maxB=0,maxD=0;const pr=pin.getBoundingClientRect();
+    P.forEach((_,i)=>{C.shown=-1;C.show(i,true);maxB=Math.max(maxB,info.getBoundingClientRect().bottom-pr.top);
+      maxD=Math.max(maxD,pr.bottom-dm.getBoundingClientRect().top)}); // the description is pinned to the bottom on phones
     C.shown=-1;C.show(keep<0?0:keep,true);
-    const top=maxB+8,avail=innerHeight-top-14,u=parseFloat(getComputedStyle(sec).fontSize);
+    const top=maxB+6,bot=maxD+6,avail=innerHeight-top-bot,u=parseFloat(getComputedStyle(sec).fontSize);
     // height: disc under the text; width: disc + its hover ring (~1.09x the disc's half-width each side) on screen
     const dW=(innerWidth-24)/(1.145*u);
-    stage.style.top=top+'px';sec.style.setProperty('--d',Math.max(18,Math.min(34,avail/(.95*u),dW)).toFixed(2));
+    stage.style.top=top+'px';stage.style.bottom=bot+'px';sec.style.setProperty('--d',Math.max(18,Math.min(34,avail/(.95*u),dW)).toFixed(2));
   };
   C.fit();if(document.fonts)document.fonts.ready.then(C.fit);
   let fitT=0;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(()=>{C.fit();C.layoutSnaps()},150)});
@@ -889,15 +896,23 @@ function springTo(y){hvT=null;gl=null;if(!spr)spr={p:scrollY,v:0,g:y};else spr.g
 const SECS=[...document.querySelectorAll('.chap,.contact')];
 const TSNAP=matchMedia('(hover:none) and (pointer:coarse)').matches;
 if(TSNAP)document.documentElement.classList.add('tsnap');
-let snapOff=false;
+let snapOff=false,lastSet=null,sbDrag=false;
+/* scrollbar: Chrome/Edge report a press on the page scrollbar as a pointerdown right of clientWidth.
+   While it is held nothing animates the page; on release it settles onto the nearest disc */
+addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.clientX>=document.documentElement.clientWidth){sbDrag=true;gl=null;spr=null;hvT=null}},true);
+addEventListener('pointerup',()=>{if(sbDrag){sbDrag=false;clearTimeout(settleT);settleT=setTimeout(settleDisc,60)}},true);
+addEventListener('blur',()=>{sbDrag=false});
 function stepScroll(now,dt){
   // JS-driven scrolls (anchor glides, tapping a disc) would be re-snapped every frame: pause snapping meanwhile
   if(TSNAP){const a=!!(gl||spr||hvT!==null);if(a!==snapOff){snapOff=a;document.documentElement.classList.toggle('nosnap',a)}}
+  // something else moved the page since the last frame (scrollbar drag, find-in-page, keyboard): let go instead of fighting it
+  if((gl||spr)&&lastSet!==null&&Math.abs(scrollY-lastSet)>3){gl=null;spr=null}
+  lastSet=null;
   if(gl){const p=clamp((now-gl.t0)/gl.ms,0,1),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
-    scrollTo(0,gl.y0+(gl.y1-gl.y0)*e);if(p>=1){gl=null;wAcc=0}}
+    scrollTo(0,gl.y0+(gl.y1-gl.y0)*e);lastSet=scrollY;if(p>=1){gl=null;wAcc=0}}
   else if(spr){ // page spring: quick, almost critically damped
     for(let k=0;k<2;k++){const h=dt/2,a=210*(spr.g-spr.p)-26*spr.v;spr.v+=a*h;spr.p+=spr.v*h}
-    scrollTo(0,spr.p);if(Math.abs(spr.g-spr.p)<.5&&Math.abs(spr.v)<8){scrollTo(0,spr.g);spr=null}}
+    scrollTo(0,spr.p);lastSet=scrollY;if(Math.abs(spr.g-spr.p)<.5&&Math.abs(spr.v)<8){scrollTo(0,spr.g);spr=null}}
   else if(hvT!==null){const dy=hvT-hvPos,max=innerHeight*1.05*dt;
     hvPos+=clamp(dy*(1-Math.exp(-7*dt)),-max,max);scrollTo(0,hvPos);
     if(Math.abs(hvT-hvPos)<.6){scrollTo(0,hvT);if(Math.abs(hvT-CS[0].top())<2)lockUntil=now+350;hvT=null;wAcc=0}}
@@ -954,8 +969,11 @@ if(TSNAP){let tS=null;
   addEventListener('touchend',e=>{
     const t=e.changedTouches[0];if(!tS||!t)return;const fy=tS.y-t.clientY,dt=performance.now()-tS.t,sy=tS.sy;tS=null;
     if(fy<60||fy/dt<.45)return; // a quick upward flick (≥0.45 px/ms), not a slow drag
-    const C=CS.find(C=>Math.abs(sy-(C.top()+(C.N-1)*C.st()))<3);if(!C)return;
-    const end=C.top()+(C.N-1)*C.st(),exit=C.sec.offsetTop+C.sec.offsetHeight;
+    // the same full-screen gap sits between the end of the hero card animation and the first CD section
+    const hs=$$('.hero-track>.snap'),heroEnd=hs[hs.length-1].offsetTop;let end,exit;
+    if(Math.abs(sy-heroEnd)<3){end=heroEnd;exit=CS[0].top()}
+    else{const C=CS.find(C=>Math.abs(sy-(C.top()+(C.N-1)*C.st()))<3);if(!C)return;
+      end=C.top()+(C.N-1)*C.st();exit=C.sec.offsetTop+C.sec.offsetHeight}
     let q=0;const quiet=()=>{clearTimeout(q);q=setTimeout(done,140)},
       done=()=>{removeEventListener('scroll',quiet);if(!touching&&Math.abs(scrollY-end)<6)glideTo(exit,650)};
     addEventListener('scroll',quiet,{passive:true});quiet();setTimeout(()=>{removeEventListener('scroll',quiet)},2000);
@@ -963,13 +981,13 @@ if(TSNAP){let tS=null;
 let settleT=0,lastInput=-1e9;
 ['wheel','touchstart','touchmove','keydown'].forEach(t=>addEventListener(t,()=>lastInput=performance.now(),{passive:true,capture:true}));
 function settleDisc(){
-  if(TSNAP||touching||gl||spr||hvT!==null||down)return; // touch screens: native snapping does this
-  if(performance.now()-lastInput>1500)return; // scrollbar drag / find-in-page etc.: leave the page where the user put it
+  if(TSNAP||touching||sbDrag||gl||spr||hvT!==null||down)return; // touch screens: native snapping does this
   for(const C of CS){const top=C.top(),st=C.st(),r=(scrollY-top)/st;
     if(r<=-.02||r>=C.N-1+.02)continue;
     const i=Math.round(r);if(Math.abs(scrollY-(top+i*st))>1)springTo(top+i*st);return}
 }
-addEventListener('scroll',()=>{clearTimeout(settleT);settleT=setTimeout(settleDisc,120)},{passive:true});
+// scrollbar drags send no input events: wait for a slightly longer pause, then settle onto the nearest disc too
+addEventListener('scroll',()=>{clearTimeout(settleT);settleT=setTimeout(settleDisc,performance.now()-lastInput>1500?300:120)},{passive:true});
 addEventListener('keydown',e=>{
   const C=CS.find(c=>c.inView());if(!C)return;
   if(e.key==='ArrowRight'){e.preventDefault();C.goTo(C.front()+1)}
@@ -986,6 +1004,9 @@ document.documentElement.addEventListener('pointerleave',()=>hasPtr=false);
 let prev=performance.now(),clock=0;const heroEl=$('.hero'),heroDrift=[$('#hero-top'),$('.hero__bottom')],PIN=1.25; // = (.hero-track height − 100svh) / 100
 (function loop(now){
   const dt=Math.min(.05,(now-prev)/1000);prev=now;clock+=dt;frameDt=dt;stepScroll(now,dt);
+  // layout reads first, all style writes after: reading a rect after a write forces an extra style/layout pass
+  // per read (measured: most of the main-thread time on a slow phone)
+  CS.forEach(C=>C.rect=C.pin.getBoundingClientRect());const nr=company.getBoundingClientRect();
   // scroll progress through the hero (0 → 1 when the CD section reaches the top)
   const raw=clamp(scrollY/innerHeight,0,PIN+1.1);sp+=(raw-sp)*(1-Math.exp(-7*dt));
   if(sp<PIN+1.05){
@@ -1002,7 +1023,7 @@ let prev=performance.now(),clock=0;const heroEl=$('.hero'),heroDrift=[$('#hero-t
     // warm paper (#f6f3ee) dims to the projects sand (#ebe4d8), so the hero hands over seamlessly
     const hk=ease(clamp(sp/PIN,0,1)),mix=(a,b)=>Math.round(a+(b-a)*hk);heroEl.style.backgroundColor=`rgb(${mix(246,235)},${mix(243,228)},${mix(238,216)})`;
     // while the hero is pinned, its content still drifts up a little, so the page visibly moves with the animation
-    const nr=company.getBoundingClientRect(),base=nr.bottom-nr.height*.2;
+    const base=nr.bottom-nr.height*.2;
     scene.style.clipPath=`inset(0 0 ${Math.max(0,innerHeight-base).toFixed(1)}px 0)`;
     const drift=(clamp(sp/PIN,0,1)*16).toFixed(2);heroDrift.forEach(el=>el.style.transform=`translateY(${-drift}vh)`);
     const t=clamp((ry+26)/52,0,1);paint(t,ry);
